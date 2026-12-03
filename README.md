@@ -19,20 +19,132 @@ Creada por **Capicat** 💜 · **Versión 1.0**
 
 ---
 
-## 💫 Qué hace
+## 💫 Qué hace Kira · 59 funciones
 
-| | |
-|---|---|
-| 🧍 **Avatar 3D transparente** | Avatares VRM (0.x y 1.0, VRoid Studio / VRoid Hub) flotando sobre tu escritorio, con expresiones, físicas de pelo y ropa, mirada que te sigue y gestos. Galería con avatares oficiales y los tuyos. |
-| 🗣 **Sus voces** | **Voz 1** al instante y sin internet · **Voz 2** muy expresiva (se procesa en tu PC) · **Voz 3** con internet. Cambia el tono según la emoción. |
-| 👂 **Te escucha** | «Oye Kira…» con el micrófono (faster-whisper, local). |
-| 🧠 **Cerebro** | **Kira Nube**: gratis con un límite diario de mensajes. Memoria, personalidad, ánimo y una mente que aprende contigo. |
-| 🎵 **Música** | Pone tus playlists de Spotify, controla cualquier reproductor, comenta las canciones y **baila al ritmo**. |
-| 🎮 **Modo juego** | Detecta tus juegos, se aparta, ahorra recursos y te anima. Estado en Discord. |
-| 🔊 **Volumen por app** | «Baja Spotify al 30», «silencia Discord», «baja tu voz». |
-| 👀 **Ve tu pantalla** | Si se lo pides, mira tu pantalla para ayudarte. |
-| ⏰ **Rutinas y recordatorios** | Buenos días, pausas, recordatorios con su voz. |
-| 🔐 **Permisos** | Antes de tocar tu PC (abrir/cerrar apps, archivos, sistema…) **te pregunta**. Tú decides en Ajustes › Permisos: preguntar, siempre o nunca. |
+> Toca cada categoría para abrirla 👇
+
+<details open>
+<summary><b>💬 Charla y compañía</b> · 11 funciones</summary>
+
+| | Función | Qué hace |
+|:-:|---|---|
+| 💬 | **Charla con memoria** | Se acuerda de ti, de tus gustos y de lo que le cuentas, de un día para otro. |
+| 🧠 | **Mente propia** | Siente emociones y necesidades, tiene ánimo propio y decide sola. Puedes ver sus «neuronas vivas». |
+| 💞 | **Su vínculo contigo crece** | Mientras más tiempo pasan juntos, más confianza y cariño te tiene. |
+| 🎭 | **Personalidades** | Dulce, tsundere, divertida, seria… o cámbiala con solo pedírselo. |
+| 📖 | **Modo rol** | Interpreta personajes en historias contigo: elige un escenario, invéntalo o continúa una historia. |
+| 🫂 | **Se preocupa por ti** | Te habla sin que se lo pidas: si llevas horas sin descansar, si es tarde o si te nota apagado. |
+| ☀️ | **Resumen de la mañana** | Al encender la PC: clima exacto, tareas, recordatorios y tu racha en una tarjeta animada. |
+| 🌙 | **Buenas noches** | Una tarjeta nocturna con el resumen de tu día y una despedida. |
+| 🏷️ | **Te llama como quieras** | Dile tu apodo y así te llamará siempre. |
+| ✍️ | **Entiende tus faltas** | «abre discrod» o «gaurda esta cansion»: igual sabe lo que quieres. |
+| 🛡️ | **Charla segura** | Cuida los temas sensibles y nunca dice en voz alta tus datos privados. |
+
+</details>
+
+<details>
+<summary><b>🗣️ Voz y oído</b> · 6 funciones</summary>
+
+| | Función | Qué hace |
+|:-:|---|---|
+| ⚡ | **Voz 1 al instante** | Su voz propia: responde en el acto y funciona sin internet. |
+| 💜 | **Voz 2 expresiva** | Más natural y con sentimiento: risas, «mmm» y suspiros. Se procesa en tu PC. |
+| 🌐 | **Voz 3 con internet** | Clara y con 10 estilos para elegir. |
+| 👄 | **Boca sincronizada** | Su boca se mueve con cada sílaba que dice. |
+| 🎶 | **Habla como persona** | Pone entonación y emoción, no suena como un GPS. |
+| 👂 | **Te escucha** | Di «Oye Kira…» y te atiende. El micrófono se procesa 100 % en tu PC. |
+
+</details>
+
+<details>
+<summary><b>🧍 Vida en tu escritorio</b> · 11 funciones</summary>
+
+| | Función | Qué hace |
+|:-:|---|---|
+| 🧍 | **Avatar 3D transparente** | Flota sobre tu escritorio con expresiones, pelo y ropa con física y mirada que te sigue. |
+| 👗 | **Avatares y tus VRM** | Varios avatares incluidos y puedes traer los tuyos de VRoid Studio o VRoid Hub. |
+| 🚶 | **Vida propia** | Camina por tu escritorio, se sienta, se estira y se queda dormida cuando te vas. |
+| 👆 | **Reacciona al tocarla** | Cabeza, mejillas, cosquillas… reacciona distinto según dónde la toques. |
+| ✨ | **Estela mágica** | Al arrastrarla deja estrellitas y al soltarla aterriza con un rebote. |
+| 👀 | **Reacciona a lo que haces** | Si abres algo de miedo se tapa los ojos; si juegas, se emociona. |
+| 🏠 | **Su cuarto** | Una habitación acogedora que decoras con muebles que ganas con logros. |
+| 🎨 | **Temas y fondos vivos** | Elige su color, el estilo de la interfaz y fondos animados. |
+| 🃏 | **Tarjeta coleccionable** | Su tarjeta holográfica con tus medallas. |
+| 🏆 | **25 logros** | Medallas por rachas, charlas, sesiones de enfoque, partidas y más. |
+| 🪽 | Efectos mágicos · <b>Kira Plus</b> | Alas, aura, halo y órbitas de corazones o estrellas. |
+
+</details>
+
+<details>
+<summary><b>🎵 Música</b> · 5 funciones</summary>
+
+| | Función | Qué hace |
+|:-:|---|---|
+| 🎵 | **Pone tu música** | «Pon…» en Spotify (sin Premium) o YouTube, y controla cualquier reproductor. |
+| 🎤 | **Modo música** | La letra de lo que suena flota sincronizada sobre su cabeza (13 estilos) y ella la canta. |
+| 💃 | **Baila al ritmo** | Escucha el audio de tu PC, saca el ritmo y baila con coreografías propias. |
+| 🎧 | **Comenta tus canciones** | Como una amiga escuchando a tu lado, y recuerda tus gustos musicales. |
+| 🎚️ | **Modo DJ** | Pídele música «a lo humano»: «algo tranquilo para estudiar». |
+
+</details>
+
+<details>
+<summary><b>🎮 Juegos y diversión</b> · 5 funciones</summary>
+
+| | Función | Qué hace |
+|:-:|---|---|
+| ⛏️ | **Minecraft juntas** | Entra a tu mundo como una jugadora más: te sigue, pica, construye y pelea contigo. |
+| 🎮 | **Compañera de juegos** | Detecta tus juegos, te anima, se aparta y ahorra recursos para que todo vaya fluido. |
+| 🎲 | **Minijuegos** | Piedra, papel o tijera, trivia, adivinanzas, ahorcado, memoria y adivina el número. |
+| 🍿 | **Ver videos juntos** | Se sienta a tu lado y comenta YouTube, series, anime o streams. |
+| 📸 | **Modo foto** | Poses, fondos, marcos y filtros, con cuenta atrás y flash. |
+
+</details>
+
+<details>
+<summary><b>🛡️ Tu PC (siempre con permiso)</b> · 12 funciones</summary>
+
+| | Función | Qué hace |
+|:-:|---|---|
+| 🚀 | **Abre apps y webs** | Abre lo que le pidas y usa tu navegador como una persona. |
+| 🔊 | **Volumen por app** | «Baja Spotify al 30», «silencia Discord», «baja tu voz». |
+| 🤖 | **Modo agente** | Hace tareas de varios pasos en tu PC, te muestra cada paso y puedes pararla. |
+| 🧩 | **Órdenes libres** | Entiende lo que le pides aunque no esté programado y lo hace paso a paso. |
+| ⏱️ | **Vigila y actúa** | «Cuando termine de actualizar Fortnite, apaga la PC». |
+| 🔁 | **Rutinas** | «Kira, modo estudio» y hace varias cosas seguidas. |
+| 🎓 | **Aprende lo que le enseñas** | «Cuando abra Minecraft, pon música épica» y lo recuerda. |
+| 🖥️ | **Ve tu pantalla** | Si se lo pides, mira tu pantalla para ayudarte. |
+| 🌐 | **Traductora flotante** | Selecciona un texto, pulsa <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> y aparece traducido junto al mouse. |
+| 🔐 | **Permisos** | Como en el celular: tú decides qué puede hacer y siempre te pregunta antes. |
+| 💾 | **Copias de seguridad** | Su memoria y tus ajustes se respaldan solos: nunca se pierden. |
+| ⌨️ | **Atajo global** | Llámala con un atajo de teclado desde cualquier programa. |
+
+</details>
+
+<details>
+<summary><b>✅ Productividad</b> · 4 funciones</summary>
+
+| | Función | Qué hace |
+|:-:|---|---|
+| ✅ | **Tareas** | Apunta tareas por voz o escritas y te ayuda a sacarlas. |
+| ⏰ | **Recordatorios y alarmas** | Te avisa con su voz y una notificación bonita junto a ella. |
+| 🎯 | **Concentración total** | Bloquea distracciones y te acompaña en silencio, con descansos. |
+| ⛅ | **Clima exacto** | El clima de donde estás, sin cuentas ni claves. |
+
+</details>
+
+<details>
+<summary><b>🔴 Para creadores</b> · 5 funciones</summary>
+
+| | Función | Qué hace |
+|:-:|---|---|
+| 🔴 | **Co-presentadora de directos** | Lee el chat de Twitch, YouTube y Kick y contesta en voz. |
+| 🎙️ | **Comentarista en vivo** | Mira tu pantalla como si viera tu stream y reacciona. |
+| 🎥 | **Kira en OBS** | Sale en OBS con fondo transparente, sincronizada con la de tu escritorio. |
+| 🎬 | **Estudio de videos** | Graba videos verticales para TikTok, Reels y Shorts. |
+| 💜 | **Estado en Discord** | Tus amigos ven en tu perfil lo que hacen juntos. |
+
+</details>
 
 ## 🚀 Instalación
 
