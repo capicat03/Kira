@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kira · Tu compañera anime 3D para Windows</title>
+<meta name="description" content="Kira es una compañera anime en 3D que vive en tu escritorio de Windows: habla con su propia voz, te escucha, juega Minecraft contigo, baila tu música y se acuerda de ti. Gratis.">
+<meta property="og:title" content="Kira · Tu compañera anime 3D para Windows">
+<meta property="og:description" content="Habla, te escucha, juega contigo y baila tu música. Gratis para Windows 10 y 11.">
+<meta property="og:image" content="img/perfil.jpg">
+<meta name="theme-color" content="#0b0816">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff6fb5'/%3E%3Cstop offset='1' stop-color='%238a5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle' fill='white' font-family='Arial' font-weight='900'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap">
+<link rel="preload" href="kira.vrm" as="fetch" crossorigin>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/",
+  "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.1.4/lib/three-vrm.module.min.js"
+} }
+</script>
+<style>
+:root{
+  --bg:#0b0816; --bg2:#120c22; --card:rgba(30,20,54,.62); --line:rgba(196,166,255,.16); --fg:#f6f1ff; --soft:#bdb1de; --dim:#857aa9;
+  --a1:#ff6fb5; --a2:#8a5cf6; --a3:#7fe3ff; --oro:#ffcf5a; --ok:#35e08a;
+  --a1rgb:255,111,181; --a2rgb:138,92,246;
+  --display:"Unbounded","Segoe UI",system-ui,sans-serif; --body:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--body);overflow-x:hidden}
+body.cargando{overflow:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance}
+.env{width:min(1200px,100% - 32px);margin-inline:auto}
+section{position:relative;padding:110px 0}
+::selection{background:rgba(var(--a1rgb),.45)}
+
+/* ---------- fondo: cielo + estrellas ---------- */
+.cielo{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:radial-gradient(60vw 50vw at 85% -10%,rgba(var(--a2rgb),.38),transparent 60%),
+             radial-gradient(50vw 40vw at -10% 35%,rgba(var(--a1rgb),.22),transparent 60%),
+             radial-gradient(40vw 40vw at 60% 115%,rgba(127,227,255,.13),transparent 60%),var(--bg);transition:background 1s}
+#estrellas{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+.chispa-cursor{position:fixed;width:10px;height:10px;margin:-5px 0 0 -5px;pointer-events:none;z-index:999;border-radius:50%;
+  background:radial-gradient(circle,#fff 0,rgba(var(--a1rgb),.9) 40%,transparent 70%);animation:cursor-ch .8s ease-out forwards}
+@keyframes cursor-ch{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.2)}}
+
+/* ---------- pantalla de carga ---------- */
+#carga{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#22143d,#0b0816 70%);transition:opacity .7s,visibility .7s}
+#carga.fuera{opacity:0;visibility:hidden}
+.carga-c{display:flex;flex-direction:column;align-items:center;gap:22px}
+.orbe{position:relative;width:132px;height:132px;display:grid;place-items:center}
+.orbe svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.orbe circle{fill:none;stroke-width:5;stroke-linecap:round}
+.orbe .pista{stroke:rgba(255,255,255,.08)}
+.orbe .prog{stroke:url(#gcarga);stroke-dasharray:377;stroke-dashoffset:377;transition:stroke-dashoffset .35s}
+.orbe b{font:900 52px var(--display);background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent;animation:latido 1.6s ease-in-out infinite}
+.orbe::before{content:"";position:absolute;inset:-18px;border-radius:50%;background:conic-gradient(from 0deg,transparent,rgba(var(--a1rgb),.5),transparent 40%);animation:gira 1.8s linear infinite;filter:blur(8px)}
+@keyframes latido{50%{transform:scale(1.08)}}
+@keyframes gira{to{transform:rotate(360deg)}}
+.carga-t{font:700 13px var(--body);letter-spacing:.35em;color:var(--soft);text-transform:uppercase}
+.carga-p{font:600 14px var(--body);color:var(--dim);min-height:22px}
+
+/* ---------- barra superior ---------- */
+.barra{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,box-shadow .3s,padding .3s}
+.barra.solida{background:rgba(11,8,22,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 var(--line)}
+.barra .env{display:flex;align-items:center;gap:22px;padding-block:16px;transition:padding .3s}
+.barra.solida .env{padding-block:10px}
+.marca{display:flex;align-items:center;gap:10px;font:900 20px var(--display);text-decoration:none;cursor:pointer}
+.marca i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;font-size:17px;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 0 22px rgba(var(--a1rgb),.55);transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.marca:hover i{transform:rotate(-12deg) scale(1.12)}
+.barra nav{display:flex;gap:6px;margin-left:auto}
+.barra nav a{position:relative;text-decoration:none;font-weight:600;font-size:14px;color:var(--soft);padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.barra nav a:hover{color:#fff;background:rgba(255,255,255,.06)}
+.barra nav a.activa{color:#fff;background:rgba(var(--a1rgb),.16)}
+.progreso{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));box-shadow:0 0 10px rgba(var(--a1rgb),.8)}
+@media (max-width:900px){.barra nav{display:none}}
+
+/* ---------- botones ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;justify-content:center;font:800 15px var(--body);text-decoration:none;color:#fff;cursor:pointer;border:0;
+  padding:15px 26px;border-radius:16px;background:linear-gradient(100deg,var(--a1),var(--a2));box-shadow:0 12px 34px -10px rgba(var(--a1rgb),.85);overflow:hidden;
+  transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s;will-change:transform}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.5) 50%,transparent 70%);transform:translateX(-120%);animation:brillo-btn 3.6s ease-in-out infinite}
+@keyframes brillo-btn{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn:hover{box-shadow:0 18px 44px -8px rgba(var(--a1rgb),.95)}
+.btn:active{transform:scale(.96)}
+.btn.sec{background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.btn.sec::after{display:none}
+.btn.chico{padding:10px 18px;font-size:14px;border-radius:13px}
+.btn.oro{background:linear-gradient(100deg,#ffd86b,#ff9f43);color:#2a1600;box-shadow:0 12px 34px -10px rgba(255,170,60,.9)}
+.onda-btn{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:onda .65s ease-out forwards;pointer-events:none}
+@keyframes onda{to{transform:scale(1);opacity:0}}
+
+/* ---------- héroe ---------- */
+.heroe{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:110px 0 40px}
+.chip-vivo{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 10px;border-radius:999px;font-weight:700;font-size:13px;text-decoration:none;
+  background:linear-gradient(100deg,rgba(255,207,90,.16),rgba(255,122,89,.08));box-shadow:inset 0 0 0 1px rgba(255,207,90,.4);color:#ffe2a0;transition:transform .3s}
+.chip-vivo:hover{transform:translateY(-2px)}
+.punto-vivo{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(53,224,138,.7);animation:pulso 1.6s infinite}
+@keyframes pulso{70%{box-shadow:0 0 0 9px rgba(53,224,138,0)}100%{box-shadow:0 0 0 0 rgba(53,224,138,0)}}
+.heroe h1{font-size:clamp(40px,6.4vw,84px);font-weight:900;letter-spacing:-.025em;margin:22px 0 0}
+.heroe h1 .linea{display:block;overflow:hidden}
+.heroe h1 .linea>span{display:inline-block;transform:translateY(110%);transition:transform 1s cubic-bezier(.2,.9,.2,1)}
+.listo .heroe h1 .linea>span{transform:none}
+.heroe h1 .linea:nth-child(2)>span{transition-delay:.12s}.heroe h1 .linea:nth-child(3)>span{transition-delay:.24s}
+.brilla{background:linear-gradient(100deg,#fff 8%,var(--a1) 35%,var(--a3) 55%,var(--a2) 75%,#fff 95%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo-txt 6s linear infinite}
+@keyframes brillo-txt{to{background-position:-260% 0}}
+.rota{display:inline-block;min-width:4ch;min-height:1.1em}
+.rota::after{content:"";display:inline-block;width:4px;height:.85em;margin-left:4px;vertical-align:-.06em;background:var(--a1);border-radius:2px;animation:cursor 1s steps(1) infinite}
+@keyframes cursor{50%{opacity:0}}
+.lead{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:38ch;margin:22px 0 32px}
+.acciones{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.nota{color:var(--dim);font-size:13px;margin-top:18px}
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s cubic-bezier(.2,.9,.2,1)}
+.listo .fade-up{opacity:1;transform:none}
+.d1{transition-delay:.35s!important}.d2{transition-delay:.5s!important}.d3{transition-delay:.65s!important}.d4{transition-delay:.8s!important}
+.mini-stats{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+.mini-stats div b{display:block;font:900 26px var(--display);background:linear-gradient(135deg,#fff,var(--a1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mini-stats div span{font-size:12px;color:var(--dim);letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+
+/* escena 3D */
+.escena{position:relative;height:min(84svh,760px);min-height:540px}
+#lienzo{position:absolute;left:0;top:0;width:100%;height:calc(100% - 112px);cursor:pointer;opacity:0;transform:translateY(40px) scale(.85);transition:opacity 1s,transform 1.3s cubic-bezier(.2,1.3,.4,1)}
+.listo #lienzo.visible{opacity:1;transform:none}
+.suelo{position:absolute;left:50%;bottom:96px;width:300px;height:70px;margin-left:-150px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(var(--a1rgb),.5),rgba(var(--a2rgb),.18) 60%,transparent);filter:blur(6px);animation:respira 4s ease-in-out infinite}
+.aro{position:absolute;left:50%;bottom:108px;width:250px;height:46px;margin-left:-125px;border-radius:50%;border:2px solid rgba(var(--a1rgb),.55);
+  box-shadow:0 0 24px rgba(var(--a1rgb),.5),inset 0 0 18px rgba(var(--a2rgb),.5);animation:aro 6s linear infinite}
+@keyframes aro{0%{transform:scale(.9);opacity:.9}50%{transform:scale(1.06);opacity:.5}100%{transform:scale(.9);opacity:.9}}
+@keyframes respira{50%{transform:scale(1.08);opacity:.8}}
+.halo{position:absolute;left:50%;top:44%;width:420px;height:420px;margin:-210px 0 0 -210px;border-radius:50%;background:radial-gradient(circle,rgba(var(--a2rgb),.35),transparent 65%);filter:blur(10px);animation:respira 5s ease-in-out infinite}
+.respaldo-img{position:absolute;left:50%;bottom:118px;height:calc(100% - 150px);transform:translateX(-50%);filter:drop-shadow(0 0 30px rgba(var(--a1rgb),.4));display:none;animation:flota 4s ease-in-out infinite}
+.sin3d .respaldo-img{display:block}
+@keyframes flota{50%{transform:translateX(-50%) translateY(-12px)}}
+.luz-col{position:absolute;left:50%;top:-6%;width:200px;height:110%;margin-left:-100px;border-radius:100px;pointer-events:none;opacity:0;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.6) 35%,rgba(var(--a1rgb),.45) 70%,transparent)}
+.luz-col.va{animation:luzcol 1.7s ease-out forwards}
+@keyframes luzcol{0%{opacity:0;transform:scaleX(.2) translateY(-30%)}25%{opacity:.95;transform:none}100%{opacity:0;transform:scaleX(1.7)}}
+.anillo-e{position:absolute;left:50%;bottom:112px;width:140px;height:38px;margin-left:-70px;border-radius:50%;pointer-events:none;opacity:0;
+  border:3px solid rgba(var(--a1rgb),.95);box-shadow:0 0 22px rgba(var(--a1rgb),.9),inset 0 0 14px rgba(255,255,255,.6)}
+.anillo-e.va{animation:anilloe 1.3s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes anilloe{0%{opacity:0;transform:scale(.2)}20%{opacity:1}100%{opacity:0;transform:scale(3.4)}}
+.pop{position:absolute;pointer-events:none;font-size:24px;animation:popup 1.5s cubic-bezier(.2,1.4,.4,1) forwards;z-index:3}
+@keyframes popup{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(-20deg)}22%{opacity:1;transform:translate(calc(var(--dx)*.4),-26px) scale(1.25) rotate(8deg)}100%{opacity:0;transform:translate(var(--dx),-110px) scale(.8)}}
+.globo{position:absolute;right:59%;top:5%;transform:translateY(10px) scale(.7);transform-origin:100% 100%;opacity:0;max-width:min(300px,56%);z-index:4;
+  padding:14px 18px;border-radius:20px;background:linear-gradient(180deg,rgba(44,28,62,.92),rgba(20,13,32,.95));box-shadow:inset 0 0 0 1px rgba(196,166,255,.35),0 18px 40px -10px rgba(0,0,0,.6),0 0 30px -8px rgba(var(--a1rgb),.5);
+  font-size:15px;transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.globo.ver{opacity:1;transform:none}
+.globo small{position:absolute;top:-11px;left:16px;padding:2px 11px;border-radius:999px;background:linear-gradient(90deg,var(--a1),var(--a2));font-weight:800;font-size:11px;letter-spacing:.05em}
+.globo::after{content:"";position:absolute;bottom:-6px;right:18px;width:16px;height:16px;background:#160e24;transform:rotate(45deg);border-radius:3px;box-shadow:1px 1px 0 rgba(196,166,255,.35)}
+.pista-toca{position:absolute;right:4%;top:40%;font-size:12px;font-weight:700;color:var(--soft);background:rgba(255,255,255,.06);padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);animation:flota2 3s ease-in-out infinite;pointer-events:none;transition:opacity .5s}
+@keyframes flota2{50%{transform:translateY(-6px)}}
+
+/* chat demo */
+.chat{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(460px,100%);z-index:5;
+  padding:10px;border-radius:22px;background:rgba(20,13,34,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px var(--line),0 20px 50px -20px rgba(0,0,0,.8)}
+.chat form{display:flex;gap:8px}
+.chat input{flex:1;min-width:0;font:500 15px var(--body);color:#fff;background:rgba(255,255,255,.06);border:0;border-radius:14px;padding:12px 14px;outline:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);transition:box-shadow .2s}
+.chat input:focus{box-shadow:inset 0 0 0 1.5px rgba(var(--a1rgb),.8),0 0 18px -4px rgba(var(--a1rgb),.7)}
+.chat button.env-btn{width:46px;flex:none;border:0;border-radius:14px;cursor:pointer;color:#fff;font-size:18px;background:linear-gradient(135deg,var(--a1),var(--a2));transition:transform .2s}
+.chat button.env-btn:hover{transform:rotate(-10deg) scale(1.06)}
+.sug{display:flex;gap:6px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}
+.sug::-webkit-scrollbar{display:none}
+.sug button{flex:none;font:700 12px var(--body);color:var(--soft);background:rgba(255,255,255,.05);border:0;border-radius:999px;padding:7px 12px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:all .2s}
+.sug button:hover{color:#fff;background:rgba(var(--a1rgb),.2);transform:translateY(-2px)}
+@media (max-width:600px){.globo{right:auto;left:4%;top:0;max-width:70%}}
+@media (max-width:900px){.heroe{grid-template-columns:1fr;padding-top:96px;text-align:center}.lead{margin-inline:auto}.acciones,.mini-stats{justify-content:center}.escena{height:640px;min-height:0}}
+
+/* ---------- cinta ---------- */
+.cinta{overflow:hidden;padding:18px 0;transform:rotate(-1.5deg);margin:10px -10px;background:linear-gradient(90deg,rgba(var(--a1rgb),.18),rgba(var(--a2rgb),.18));box-shadow:0 0 0 1px var(--line)}
+.cinta div{display:flex;gap:46px;width:max-content;animation:cinta 40s linear infinite;font:700 18px var(--display);white-space:nowrap}
+.cinta span::before{content:"✦";color:var(--a1);margin-right:16px}
+.cinta:hover div{animation-play-state:paused}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* ---------- cabeceras de sección ---------- */
+.cab{max-width:720px;margin:0 auto 56px;text-align:center}
+.eti{display:inline-block;font:800 12px var(--body);letter-spacing:.2em;text-transform:uppercase;padding:6px 14px;border-radius:999px;background:rgba(var(--a1rgb),.12);color:var(--a1);box-shadow:inset 0 0 0 1px rgba(var(--a1rgb),.3)}
+.cab h2{font-size:clamp(30px,4.2vw,54px);font-weight:900;margin-top:16px;letter-spacing:-.02em}
+.cab p{color:var(--soft);margin-top:16px;font-size:17px}
+
+/* revelar al hacer scroll */
+.rev{opacity:0;transform:translateY(36px) scale(.98);transition:opacity .8s,transform .9s cubic-bezier(.2,.9,.2,1)}
+.rev.ok{opacity:1;transform:none}
+
+/* ---------- funciones (bento) ---------- */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.f{position:relative;grid-column:span 2;padding:28px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;
+  transform-style:preserve-3d;transition:box-shadow .3s;--mx:50%;--my:50%}
+.f::before{content:"";position:absolute;inset:0;background:radial-gradient(380px circle at var(--mx) var(--my),rgba(var(--a1rgb),.18),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.f:hover::before{opacity:1}
+.f:hover{box-shadow:inset 0 0 0 1px rgba(var(--a1rgb),.45),0 24px 60px -24px rgba(var(--a1rgb),.55)}
+.f.w3{grid-column:span 3}.f.w4{grid-column:span 4}.f.w6{grid-column:span 6}
+.f .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:18px;
+  background:linear-gradient(135deg,rgba(var(--a2rgb),.55),rgba(var(--a1rgb),.45));box-shadow:0 10px 24px -10px rgba(var(--a1rgb),.8);transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.f:hover .ic{transform:translateZ(30px) rotate(-10deg) scale(1.12)}
+.f h3{font-size:19px;font-weight:700;margin-bottom:8px}
+.f p{color:var(--soft);font-size:15px;margin:0}
+.f .tag{position:absolute;top:20px;right:20px;font:800 10px var(--body);letter-spacing:.14em;padding:5px 10px;border-radius:999px;background:rgba(255,207,90,.15);color:var(--oro)}
+.mini-eq{display:flex;gap:4px;align-items:flex-end;height:30px;margin-top:16px}
+.mini-eq i{width:6px;border-radius:3px;background:linear-gradient(var(--a1),var(--a2));animation:eq 1s ease-in-out infinite}
+@keyframes eq{0%,100%{height:6px}50%{height:28px}}
+.burbujas{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.burbujas span{align-self:flex-start;padding:8px 14px;border-radius:16px 16px 16px 5px;background:rgba(255,255,255,.07);font-size:14px;opacity:0;transform:translateY(8px)}
+.burbujas span.yo{align-self:flex-end;border-radius:16px 16px 5px 16px;background:linear-gradient(100deg,var(--a1),var(--a2))}
+.rev.ok .burbujas span{animation:entra .5s forwards}
+.rev.ok .burbujas span:nth-child(2){animation-delay:.6s}.rev.ok .burbujas span:nth-child(3){animation-delay:1.2s}
+@keyframes entra{to{opacity:1;transform:none}}
+.bloques{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-top:16px;max-width:220px}
+.bloques i{aspect-ratio:1;border-radius:3px;background:#5a8f3c;opacity:0;transform:scale(.3)}
+.bloques i:nth-child(3n){background:#7a5530}.bloques i:nth-child(5n){background:#8b8b8b}
+.rev.ok .bloques i{animation:bloque .4s cubic-bezier(.3,1.8,.5,1) forwards;animation-delay:calc(var(--i)*40ms)}
+@keyframes bloque{to{opacity:1;transform:none}}
+@media (max-width:900px){.bento{grid-template-columns:1fr 1fr}.f,.f.w3,.f.w4,.f.w6{grid-column:span 1}.f.w6,.f.w4{grid-column:span 2}}
+@media (max-width:560px){.bento{grid-template-columns:1fr}.f,.f.w3,.f.w4,.f.w6{grid-column:span 1}}
+
+/* ---------- voces ---------- */
+.voces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.voz{position:relative;padding:28px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.voz:hover{transform:translateY(-6px)}
+.voz.sel{box-shadow:inset 0 0 0 2px var(--c),0 24px 60px -24px var(--c)}
+.voz .num{font:900 13px var(--display);letter-spacing:.1em;color:var(--c)}
+.voz h3{font-size:24px;margin:8px 0 6px}
+.voz p{color:var(--soft);font-size:14px;margin:0}
+.voz canvas{width:100%;height:64px;margin-top:18px;display:block}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chips span{font:700 11px var(--body);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--soft)}
+@media (max-width:860px){.voces{grid-template-columns:1fr}}
+
+/* ---------- personaliza ---------- */
+.perso{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.carrusel{position:relative;height:440px;perspective:1100px}
+.carrusel .pista3d{position:absolute;inset:0;transform-style:preserve-3d}
+.av{position:absolute;left:50%;top:50%;width:190px;height:360px;margin:-180px 0 0 -95px;border-radius:24px;background:linear-gradient(180deg,rgba(var(--a2rgb),.28),rgba(20,13,34,.85));
+  box-shadow:inset 0 0 0 1px var(--line),0 20px 40px -20px rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:14px;cursor:pointer;transition:transform .8s cubic-bezier(.2,.9,.2,1),opacity .8s,box-shadow .3s,filter .8s}
+.av img{height:270px;width:auto;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,0,0,.6))}
+.av b{font:700 15px var(--display);margin-top:8px}
+.av small{font:800 10px var(--body);letter-spacing:.12em;padding:3px 10px;border-radius:999px;margin-top:6px;background:rgba(255,255,255,.08);color:var(--soft)}
+.av.frente{box-shadow:inset 0 0 0 2px rgba(var(--a1rgb),.8),0 0 50px -10px rgba(var(--a1rgb),.8)}
+.flechas{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:center;gap:12px}
+.flechas button{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;color:#fff;font-size:18px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--line);transition:all .2s}
+.flechas button:hover{background:rgba(var(--a1rgb),.3);transform:scale(1.1)}
+.colores{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.colores button{width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,var(--c1),var(--c2));box-shadow:0 0 0 3px transparent,0 8px 20px -8px var(--c1);transition:transform .3s cubic-bezier(.3,1.8,.5,1),box-shadow .3s}
+.colores button:hover{transform:scale(1.15) rotate(-8deg)}
+.colores button.sel{box-shadow:0 0 0 3px #fff,0 0 24px var(--c1)}
+.lista-check{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.lista-check li{display:flex;gap:12px;align-items:flex-start;color:var(--soft)}
+.lista-check li b{color:#fff}
+.lista-check li::before{content:"✦";color:var(--a1);flex:none;margin-top:1px}
+@media (max-width:900px){.perso{grid-template-columns:1fr}.carrusel{height:420px}}
+
+/* ---------- fundadores ---------- */
+.fund{position:relative;border-radius:34px;padding:56px;overflow:hidden;
+  background:radial-gradient(70% 90% at 100% 0%,rgba(255,159,67,.22),transparent 60%),radial-gradient(60% 80% at 0% 100%,rgba(255,207,90,.14),transparent 60%),rgba(30,20,10,.55);
+  box-shadow:inset 0 0 0 1px rgba(255,207,90,.35),0 40px 100px -40px rgba(255,170,60,.5)}
+.fund::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--g,0deg),transparent 0 70%,#ffd86b 80%,#ff9f43 88%,transparent 95%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gborde 5s linear infinite;pointer-events:none}
+@property --g{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes gborde{to{--g:360deg}}
+.fund-g{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.medidor{position:relative;width:260px;height:260px}
+.medidor svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.medidor circle{fill:none;stroke-width:16;stroke-linecap:round}
+.medidor .fondo-c{stroke:rgba(255,255,255,.07)}
+.medidor .lleno{stroke:url(#goro);stroke-dasharray:691;stroke-dashoffset:691;transition:stroke-dashoffset 2s cubic-bezier(.2,.9,.2,1);filter:drop-shadow(0 0 10px rgba(255,190,80,.8))}
+.medidor .centro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.medidor .centro b{font:900 74px/1 var(--display);background:linear-gradient(180deg,#fff3c4,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent}
+.medidor .centro span{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#ffe2a0;margin-top:6px}
+.medidor .centro small{color:var(--dim);font-size:12px;margin-top:2px}
+.fund h2{font-size:clamp(30px,4vw,50px);font-weight:900}
+.fund h2 .oro{background:linear-gradient(100deg,#fff3c4,#ffd86b,#ff9f43);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fund p{color:#e9dcc0;font-size:17px;max-width:52ch}
+.premios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0}
+.premios div{padding:16px;border-radius:18px;background:rgba(255,207,90,.08);box-shadow:inset 0 0 0 1px rgba(255,207,90,.22);transition:transform .3s}
+.premios div:hover{transform:translateY(-4px) rotate(-1deg)}
+.premios b{display:block;font-size:24px}.premios span{font-size:13px;color:#e9dcc0;font-weight:600}
+.asientos{display:grid;grid-template-columns:repeat(25,1fr);gap:6px;margin-top:30px}
+.asientos i{aspect-ratio:1;border-radius:6px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,207,90,.18);transition:background .5s,box-shadow .5s,transform .5s}
+.asientos i.libre{animation:asiento 2.6s ease-in-out infinite;animation-delay:calc(var(--i)*60ms)}
+@keyframes asiento{50%{box-shadow:inset 0 0 0 1px rgba(255,207,90,.6),0 0 10px -2px rgba(255,207,90,.6)}}
+.asientos i.ocupado{background:linear-gradient(135deg,#ffd86b,#ff9f43);box-shadow:0 0 12px -2px rgba(255,170,60,.9);transform:scale(.92)}
+.estado-vivo{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);margin-top:12px}
+@media (max-width:900px){.fund{padding:32px 20px}.fund-g{grid-template-columns:1fr;justify-items:center;text-align:center}.fund p{margin-inline:auto}.premios{grid-template-columns:1fr}.asientos{grid-template-columns:repeat(10,1fr)}.medidor{width:220px;height:220px}}
+
+/* ---------- planes ---------- */
+.planes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;gap:14px;padding:28px 24px;border-radius:26px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);transition:transform .4s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+.plan:hover{transform:translateY(-8px)}
+.plan .tit{display:flex;align-items:center;gap:10px}
+.plan .tit em{font-style:normal;font-size:26px}
+.plan h3{font-size:19px}
+.precio{font:900 44px/1 var(--display)}
+.precio small{font:600 14px var(--body);color:var(--dim)}
+.plan ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--soft)}
+.plan li::before{content:"✦ ";color:var(--c,var(--a1))}
+.plan .btn{margin-top:auto}
+.plan.top{background:linear-gradient(180deg,rgba(var(--a2rgb),.3),var(--card));box-shadow:inset 0 0 0 1px rgba(var(--a1rgb),.5),0 30px 80px -30px rgba(var(--a1rgb),.7);transform:translateY(-10px)}
+.plan.top:hover{transform:translateY(-16px)}
+.plan.top::before{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--g,0deg),var(--a1),var(--a2),var(--a3),var(--a1));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:gborde 4s linear infinite;pointer-events:none}
+.sello{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 14px;border-radius:999px;font:800 11px var(--body);letter-spacing:.1em;background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 8px 20px -6px rgba(var(--a1rgb),.9)}
+@media (max-width:1050px){.planes{grid-template-columns:1fr 1fr}.plan.top{transform:none}}
+@media (max-width:560px){.planes{grid-template-columns:1fr}}
+
+/* ---------- pasos ---------- */
+.pasos{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pasos svg{position:absolute;left:0;top:38px;width:100%;height:20px;overflow:visible}
+.pasos path{fill:none;stroke:url(#glinea);stroke-width:3;stroke-dasharray:8 10;stroke-dashoffset:1000;transition:stroke-dashoffset 2.5s ease}
+.pasos.ok path{stroke-dashoffset:0;animation:corre 1.5s linear infinite 2.5s}
+@keyframes corre{to{stroke-dashoffset:-36}}
+.paso{position:relative;text-align:center;padding:0 10px}
+.paso .n{width:78px;height:78px;margin:0 auto 18px;border-radius:24px;display:grid;place-items:center;font-size:32px;background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 14px 34px -10px rgba(var(--a1rgb),.9);position:relative}
+.paso .n::after{content:attr(data-n);position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:#fff;color:#1b1030;font:900 13px/26px var(--display)}
+.paso h3{font-size:19px;margin-bottom:8px}
+.paso p{color:var(--soft);font-size:15px;margin:0}
+@media (max-width:760px){.pasos{grid-template-columns:1fr}.pasos svg{display:none}}
+
+/* ---------- preguntas ---------- */
+.faq{max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.faq details{border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;transition:box-shadow .3s}
+.faq details[open]{box-shadow:inset 0 0 0 1px rgba(var(--a1rgb),.45)}
+.faq summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(var(--a1rgb),.15);color:var(--a1);font-size:20px;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.faq details[open] summary::after{transform:rotate(135deg)}
+.faq .resp{padding:0 24px 20px;color:var(--soft)}
+
+/* ---------- final ---------- */
+.final{text-align:center;padding:130px 0 120px;overflow:hidden}
+.final h2{font-size:clamp(36px,6vw,76px);font-weight:900;letter-spacing:-.02em}
+.final p{color:var(--soft);margin:20px auto 34px;max-width:46ch;font-size:18px}
+.final .acciones{justify-content:center}
+.final .kira-final{width:150px;margin:0 auto 20px;animation:flota3 4s ease-in-out infinite;filter:drop-shadow(0 0 40px rgba(var(--a1rgb),.6))}
+@keyframes flota3{50%{transform:translateY(-14px) rotate(2deg)}}
+.btn.gigante{font-size:18px;padding:20px 36px;border-radius:20px}
+footer{padding:40px 0 60px;color:var(--dim);font-size:14px;border-top:1px solid var(--line)}
+footer .env{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center}
+footer nav{display:flex;gap:18px;flex-wrap:wrap}
+footer a{text-decoration:none}footer a:hover{color:#fff}
+.confeti{position:fixed;z-index:999;pointer-events:none;width:9px;height:14px;border-radius:2px}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);z-index:200;padding:14px 22px;border-radius:16px;font-weight:700;background:rgba(30,20,54,.95);box-shadow:inset 0 0 0 1px rgba(var(--a1rgb),.5),0 20px 40px -10px rgba(0,0,0,.7);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.toast.ver{transform:translate(-50%,0)}
+
+:focus-visible{outline:2px solid var(--a3);outline-offset:3px;border-radius:10px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev,.fade-up,.heroe h1 .linea>span{opacity:1;transform:none}}
+</style>
+</head>
+<body class="cargando">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gcarga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6fb5"/><stop offset="1" stop-color="#8a5cf6"/></linearGradient>
+  <linearGradient id="goro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#ffd86b"/><stop offset="1" stop-color="#ff9f43"/></linearGradient>
+  <linearGradient id="glinea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff6fb5"/><stop offset=".5" stop-color="#8a5cf6"/><stop offset="1" stop-color="#7fe3ff"/></linearGradient>
+</defs></svg>
+
+<!-- 🌙 pantalla de carga -->
+<div id="carga" role="status" aria-live="polite">
+  <div class="carga-c">
+    <div class="orbe"><svg viewBox="0 0 132 132"><circle class="pista" cx="66" cy="66" r="60"/><circle class="prog" id="cargaProg" cx="66" cy="66" r="60"/></svg><b>K</b></div>
+    <div class="carga-t">Kira está llegando</div>
+    <div class="carga-p" id="cargaTxt">Despertando a Kira… 0 %</div>
+  </div>
+</div>
+
+<div class="cielo"></div><canvas id="estrellas" aria-hidden="true"></canvas>
+
+<header class="barra" id="barra"><div class="env">
+  <a class="marca" id="marca" href="#inicio"><i>✦</i>Kira</a>
+  <nav id="menu"><a href="#hace">Qué hace</a><a href="#voces">Voces</a><a href="#tuya">Hazla tuya</a><a href="#fundadores">Fundadores</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></nav>
+  <a class="btn chico" href="https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe" data-confeti>⬇ Descargar</a>
+</div><div class="progreso" id="progreso"></div></header>
+
+<main id="inicio">
+<!-- ✨ héroe -->
+<div class="env heroe">
+  <div>
+    <a class="chip-vivo fade-up" href="#fundadores"><span class="punto-vivo"></span><span id="chipCupos">🏅 Cupos de Fundador abiertos</span></a>
+    <h1>
+      <span class="linea"><span>Una amiga 3D</span></span>
+      <span class="linea"><span>que vive en</span></span>
+      <span class="linea"><span class="brilla rota" id="rota">tu escritorio</span></span>
+    </h1>
+    <p class="lead fade-up d1">Kira habla con su propia voz, te escucha, se acuerda de ti, juega Minecraft a tu lado y baila tu música. Y siempre te pide permiso antes de tocar tu PC.</p>
+    <div class="acciones fade-up d2">
+      <a class="btn" href="https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe" data-confeti>⬇ Descargar gratis para Windows</a>
+      <a class="btn sec" href="#planes">Ver planes</a>
+    </div>
+    <p class="nota fade-up d3">Windows 10 y 11 · Gratis para siempre · Sin tarjeta · Versión 1.0 · <a href="https://github.com/capicat03/Kira/releases/latest" target="_blank" rel="noopener" style="color:inherit">Otras descargas</a></p>
+    <div class="mini-stats fade-up d4">
+      <div><b data-cuenta="3">0</b><span>voces</span></div>
+      <div><b data-cuenta="25">0</b><span>logros</span></div>
+      <div><b data-cuenta="40" data-suf="+">0</b><span>funciones</span></div>
+      <div><b data-cuenta="100" data-suf=" %">0</b><span>en español</span></div>
+    </div>
+  </div>
+
+  <div class="escena" id="escena" aria-label="Kira en 3D: haz clic para que reaccione o escríbele abajo">
+    <div class="halo"></div><div class="suelo"></div><div class="aro"></div>
+    <div class="luz-col" id="luzCol"></div><div class="anillo-e" id="anillo1"></div><div class="anillo-e" id="anillo2" style="animation-delay:.25s"></div>
+    <img class="respaldo-img" src="img/kira.webp" alt="Kira, una chica anime con orejas de gato">
+    <canvas id="lienzo"></canvas>
+    <div class="globo" id="globo"><small>Kira</small><span id="globoTxt"></span></div>
+    <div class="pista-toca" id="pistaToca">👆 Tócala</div>
+    <div class="chat">
+      <form id="chatForm" autocomplete="off">
+        <input id="chatIn" maxlength="120" placeholder="Escríbele algo a Kira…" aria-label="Escríbele a Kira">
+        <button class="env-btn" aria-label="Enviar">➤</button>
+      </form>
+      <div class="sug" id="sug">
+        <button>👋 ¡Hola!</button><button>¿Qué sabes hacer?</button><button>💃 Baila</button><button>✊ Piedra, papel o tijera</button><button>😂 Cuéntame un chiste</button><button>🏅 ¿Fundador?</button><button>💸 ¿Cuánto cuesta?</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cinta" aria-hidden="true"><div id="cintaDiv">
+  <span>Voz propia</span><span>Avatar 3D</span><span>Te escucha</span><span>Minecraft juntas</span><span>Baila tu música</span><span>Recordatorios</span><span>Modo enfoque</span><span>Traductora</span><span>Minijuegos</span><span>25 logros</span><span>Modo foto</span><span>Su cuarto</span><span>Discord</span><span>Directos</span>
+</div></div>
+
+<!-- 💡 qué hace -->
+<section id="hace"><div class="env">
+  <div class="cab rev"><span class="eti">Qué hace</span><h2>Más que un asistente: <span class="brilla">una compañera</span>.</h2><p>Kira no se queda quieta esperando órdenes. Te saluda en la mañana, se preocupa si llevas horas sin descansar y se acuerda de lo que le cuentas.</p></div>
+  <div class="bento">
+    <article class="f w4 rev"><div class="ic">💬</div><h3>Charla de verdad</h3><p>Le hablas o le escribes y te contesta con su voz, con caras de anime y globitos sobre la cabeza. Se acuerda de tus gustos, tus planes y cómo te fue.</p>
+      <div class="burbujas"><span>¿Cómo te fue en el examen? 🥺</span><span class="yo">¡Saqué 18!</span><span>¡Sabía que podías! 🎉💖</span></div></article>
+    <article class="f w2 rev"><div class="ic">👂</div><h3>Te escucha</h3><p>Di «Oye Kira…» y te atiende sin tocar el teclado.</p><div class="mini-eq"><i></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.35s"></i></div></article>
+    <article class="f w2 rev"><div class="ic">⛏</div><h3>Minecraft juntas</h3><p>Entra a tu mundo como una jugadora más: te sigue, pica, construye y pelea contigo.</p><div class="bloques" id="bloques"></div></article>
+    <article class="f w2 rev"><div class="ic">🎤</div><h3>Modo música</h3><p>La letra de lo que suena flota sobre su cabeza, la canta y baila al ritmo.</p></article>
+    <article class="f w2 rev"><span class="tag">NUEVO</span><div class="ic">🌐</div><h3>Traductora flotante</h3><p>Selecciona un texto, pulsa Ctrl+Alt+T y aparece traducido junto al mouse.</p></article>
+    <article class="f w3 rev"><div class="ic">🛡</div><h3>Maneja tu PC (con permiso)</h3><p>Abre apps, pone música, sube el volumen, busca archivos… y siempre te pregunta antes de hacer algo importante.</p></article>
+    <article class="f w3 rev"><div class="ic">⏰</div><h3>Tareas y recordatorios</h3><p>Apunta tareas con la voz, te acompaña en tus sesiones de enfoque y te avisa cuándo descansar.</p></article>
+    <article class="f w2 rev"><span class="tag">NUEVO</span><div class="ic">📸</div><h3>Modo foto y su cuarto</h3><p>Decora su habitación con lo que ganas en logros y tómate fotos con ella.</p></article>
+    <article class="f w2 rev"><div class="ic">🎮</div><h3>Minijuegos y modo juego</h3><p>Trivia, adivinanzas y piedra, papel o tijera. Mientras juegas, te anima.</p></article>
+    <article class="f w2 rev"><div class="ic">🔴</div><h3>Discord y directos</h3><p>Sale en tu perfil de Discord y puede ser co-presentadora en OBS.</p></article>
+  </div>
+</div></section>
+
+<!-- 🗣 voces -->
+<section id="voces"><div class="env">
+  <div class="cab rev"><span class="eti">Voces</span><h2>Tres voces, <span class="brilla">una sola Kira</span>.</h2><p>Elige cómo suena. Puedes cambiar de voz cuando quieras desde Ajustes.</p></div>
+  <div class="voces">
+    <div class="voz rev sel" style="--c:#ff6fb5" data-v="0"><span class="num">VOZ 1 · PREDETERMINADA</span><h3>⚡ Al instante</h3><p>Su voz propia: responde en el acto y funciona sin internet.</p><canvas></canvas><div class="chips"><span>Sin internet</span><span>Súper rápida</span><span>Ligera</span></div></div>
+    <div class="voz rev" style="--c:#a78bfa" data-v="1"><span class="num">VOZ 2 · EXPRESIVA</span><h3>💜 Con emoción</h3><p>Más natural y con sentimiento. Se procesa en tu PC (se descarga aparte).</p><canvas></canvas><div class="chips"><span>Expresiva</span><span>Usa tu PC</span><span>≈160 MB</span></div></div>
+    <div class="voz rev" style="--c:#7fe3ff" data-v="2"><span class="num">VOZ 3 · INTERNET</span><h3>🌐 Con internet</h3><p>Una voz clara en la nube, con 10 estilos para elegir.</p><canvas></canvas><div class="chips"><span>10 estilos</span><span>Nube</span><span>Clara</span></div></div>
+  </div>
+</div></section>
+
+<!-- 🎨 hazla tuya -->
+<section id="tuya"><div class="env perso">
+  <div class="carrusel rev" id="carrusel"><div class="pista3d" id="pista3d"></div>
+    <div class="flechas"><button id="antes" aria-label="Anterior">‹</button><button id="despues" aria-label="Siguiente">›</button></div></div>
+  <div class="rev">
+    <span class="eti">Hazla tuya</span>
+    <h2 style="font-size:clamp(30px,4vw,50px);font-weight:900;margin-top:16px">Su look, <span class="brilla">tus reglas</span>.</h2>
+    <p style="color:var(--soft);font-size:17px">Cambia su avatar, sus colores, su personalidad y hasta su nombre. También puedes traer tu propio avatar VRM.</p>
+    <p style="font-weight:700;margin:26px 0 0">Prueba sus colores aquí mismo 👇</p>
+    <div class="colores" id="colores">
+      <button class="sel" style="--c1:#ff6fb5;--c2:#8a5cf6" data-c="#ff6fb5,#8a5cf6" aria-label="Rosa y morado"></button>
+      <button style="--c1:#7fe3ff;--c2:#5b6cff" data-c="#7fe3ff,#5b6cff" aria-label="Cielo"></button>
+      <button style="--c1:#ffcf5a;--c2:#ff6b4a" data-c="#ffcf5a,#ff6b4a" aria-label="Atardecer"></button>
+      <button style="--c1:#5ef2a6;--c2:#2bb3c9" data-c="#5ef2a6,#2bb3c9" aria-label="Menta"></button>
+      <button style="--c1:#ff5f7e;--c2:#c2185b" data-c="#ff5f7e,#c2185b" aria-label="Fresa"></button>
+      <button style="--c1:#d6c7ff;--c2:#7b61ff" data-c="#d6c7ff,#7b61ff" aria-label="Lavanda"></button>
+    </div>
+    <ul class="lista-check">
+      <li><span><b>5 avatares</b> listos para usar y hasta <b>avatares tuyos ilimitados</b> con Ultra.</span></li>
+      <li><span><b>Personalidad a tu gusto</b>: dulce, tsundere, divertida, seria… o la que inventes.</span></li>
+      <li><span><b>Temas, fondos animados</b> y efectos mágicos (alas, aura, halo) con Kira Plus.</span></li>
+    </ul>
+  </div>
+</div></section>
+
+<!-- 🏅 fundadores -->
+<section id="fundadores"><div class="env">
+  <div class="fund rev">
+    <div class="fund-g">
+      <div class="medidor"><svg viewBox="0 0 240 240"><circle class="fondo-c" cx="120" cy="120" r="110"/><circle class="lleno" id="medLleno" cx="120" cy="120" r="110"/></svg>
+        <div class="centro"><b id="numCupos">50</b><span>cupos libres</span><small id="deTotal">de 50 Fundadores</small></div></div>
+      <div>
+        <span class="eti" style="background:rgba(255,207,90,.14);color:#ffd86b;box-shadow:inset 0 0 0 1px rgba(255,207,90,.35)">🏅 Solo 50 personas</span>
+        <h2 style="margin-top:16px">Sé <span class="oro">Fundador de Kira</span>.</h2>
+        <p style="margin-top:14px">Las primeras 50 personas que apoyen a Kira en Patreon, con cualquier plan, se vuelven Fundadores para siempre. Los cupos se llenan en orden de pago.</p>
+        <div class="premios">
+          <div><b>🏅</b><span>Rol de Fundador en Discord, para siempre</span></div>
+          <div><b>✨</b><span>Insignia «Fundador #N» dentro de Kira</span></div>
+          <div><b>🎁</b><span>1 mes de Kira Plus de regalo</span></div>
+        </div>
+        <a class="btn oro" href="https://www.patreon.com/cw/CapiCat" target="_blank" rel="noopener" data-confeti>🏅 Quiero ser Fundador</a>
+        <div class="estado-vivo"><span class="punto-vivo" id="puntoVivo"></span><span id="estadoVivo">Conectando con el contador en vivo…</span></div>
+      </div>
+    </div>
+    <div class="asientos" id="asientos" aria-label="Mapa de los 50 cupos de Fundador"></div>
+  </div>
+</div></section>
+
+<!-- 💎 planes -->
+<section id="planes"><div class="env">
+  <div class="cab rev"><span class="eti">Planes</span><h2>Gratis para siempre. <span class="brilla">Más con tu apoyo</span>.</h2><p>Tu plan se activa solo: en Kira entra a Ajustes › Tu plan › «Entrar con Patreon». Sin códigos.</p></div>
+  <div class="planes">
+    <div class="plan rev" style="--c:#7fe3ff"><div class="tit"><em>🌱</em><h3>Gratis</h3></div><div class="precio">US$0</div>
+      <ul><li>30 mensajes al día</li><li>Sus 3 voces</li><li>2 avatares</li><li>Minecraft: 30 min al día</li><li>Todas las funciones de escritorio</li></ul>
+      <a class="btn sec" href="https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe">Descargar</a></div>
+    <div class="plan rev" style="--c:#ffb36b"><div class="tit"><em>🧡</em><h3>Supporter</h3></div><div class="precio"><span data-precio="3">US$3</span> <small>/ mes</small></div>
+      <ul><li>80 mensajes al día</li><li>3 avatares + 3 tuyos (VRM)</li><li>Minecraft: 1 h 30 min al día</li><li>Rol 🧡 en Discord</li></ul>
+      <a class="btn sec" href="https://www.patreon.com/cw/CapiCat" target="_blank" rel="noopener">Apoyar</a></div>
+    <div class="plan top rev" style="--c:#ff6fb5"><span class="sello">💎 EL FAVORITO</span><div class="tit"><em>💎</em><h3>Kira Plus</h3></div><div class="precio"><span data-precio="6">US$6</span> <small>/ mes</small></div>
+      <ul><li>150 mensajes al día</li><li>4 avatares + 10 tuyos</li><li>Minecraft: 5 h al día</li><li>Efectos mágicos, trajes, voces y bailes extra</li><li>Rol 💎 en Discord</li></ul>
+      <a class="btn" href="https://www.patreon.com/cw/CapiCat" target="_blank" rel="noopener" data-confeti>Quiero Plus</a></div>
+    <div class="plan rev" style="--c:#ffd86b"><div class="tit"><em>🌟</em><h3>Ultra</h3></div><div class="precio"><span data-precio="12">US$12</span> <small>/ mes</small></div>
+      <ul><li>300 mensajes al día</li><li>Todos los avatares + tuyos ilimitados</li><li>Minecraft: 12 h al día</li><li>Todo lo de Plus</li><li>Rol 🌟 en Discord</li></ul>
+      <a class="btn sec" href="https://www.patreon.com/cw/CapiCat" target="_blank" rel="noopener">Ir a Ultra</a></div>
+  </div>
+</div></section>
+
+<!-- 🚀 pasos -->
+<section id="empezar"><div class="env">
+  <div class="cab rev"><span class="eti">Empieza</span><h2>En 3 pasos está <span class="brilla">contigo</span>.</h2></div>
+  <div class="pasos rev" id="pasos">
+    <svg viewBox="0 0 1000 20" preserveAspectRatio="none"><path d="M170 10 Q 335 -10 500 10 T 830 10"/></svg>
+    <div class="paso"><div class="n" data-n="1">⬇</div><h3>Descárgala</h3><p>Baja el instalador gratis desde GitHub. Pesa poquito.</p></div>
+    <div class="paso"><div class="n" data-n="2">⚙</div><h3>Instálala</h3><p>Dos clics. Te pregunta tu nombre y cómo quieres que sea.</p></div>
+    <div class="paso"><div class="n" data-n="3">💖</div><h3>Salúdala</h3><p>Aparece en tu escritorio con su entrada de luz. ¡Dile hola!</p></div>
+  </div>
+</div></section>
+
+<!-- ❓ preguntas -->
+<section id="preguntas"><div class="env">
+  <div class="cab rev"><span class="eti">Preguntas</span><h2>Lo que todos <span class="brilla">preguntan</span>.</h2></div>
+  <div class="faq">
+    <details class="rev"><summary>¿De verdad es gratis?</summary><div class="resp">Sí. Kira es gratis para siempre con 30 mensajes al día y todas las funciones de escritorio. Los planes de Patreon dan más mensajes, más avatares y extras.</div></details>
+    <details class="rev"><summary>¿Necesita una PC potente?</summary><div class="resp">No. Con Windows 10 u 11 y una tarjeta gráfica normal basta. La Voz 2 (expresiva) usa más tu PC; si va lenta, usa la Voz 1, que es instantánea.</div></details>
+    <details class="rev"><summary>¿Puede ver mis cosas o tocar mi PC sin permiso?</summary><div class="resp">No. Kira siempre te pide permiso antes de hacer algo importante en tu PC, y tú decides qué puede hacer en Ajustes. Lee los Términos y la Privacidad en GitHub.</div></details>
+    <details class="rev"><summary>¿Cómo activo mi plan?</summary><div class="resp">Apoya en Patreon, abre Kira › Ajustes › Tu plan › «Entrar con Patreon» y dale «Permitir». Kira comprueba tu pago y activa tu plan sola.</div></details>
+    <details class="rev"><summary>¿Qué es ser Fundador?</summary><div class="resp">Las primeras 50 personas que apoyen con cualquier plan reciben el rol 🏅 Fundador en Discord y la insignia en Kira para siempre, aunque después dejen de apoyar, y además 1 mes de Kira Plus de regalo.</div></details>
+    <details class="rev"><summary>¿Funciona en Mac o en el celular?</summary><div class="resp">Por ahora solo en Windows 10 y 11.</div></details>
+  </div>
+</div></section>
+
+<!-- 🌟 final -->
+<section class="final"><div class="env rev">
+  <img class="kira-final" src="img/kira.webp" alt="" aria-hidden="true">
+  <h2>Kira te está <span class="brilla">esperando</span>.</h2>
+  <p>Descárgala gratis, ponle tu nombre y deja que te acompañe en tus días.</p>
+  <div class="acciones">
+    <a class="btn gigante" href="https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe" data-confeti>⬇ Descargar Kira gratis</a>
+    <a class="btn sec gigante" href="https://discord.gg/mb53txuUnX" target="_blank" rel="noopener">💬 Únete al Discord</a>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="env">
+  <span>© 2026 Kira · Hecha con 💜 por Capicat</span>
+  <nav><a href="https://github.com/capicat03/Kira/blob/main/TERMINOS.md" target="_blank" rel="noopener">Términos</a><a href="https://github.com/capicat03/Kira/blob/main/PRIVACIDAD.md" target="_blank" rel="noopener">Privacidad</a><a href="https://discord.gg/mb53txuUnX" target="_blank" rel="noopener">Discord</a><a href="https://www.patreon.com/cw/CapiCat" target="_blank" rel="noopener">Patreon</a><a href="https://github.com/capicat03/Kira" target="_blank" rel="noopener">GitHub</a></nav>
+</div></footer>
+<div class="toast" id="toast"></div>
+<script>
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const azar = (a, b) => a + Math.random() * (b - a), azarDe = (l) => l[Math.floor(Math.random() * l.length)];
+const QUIETO = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const TACTIL = matchMedia("(hover: none)").matches;
+const SERVIDOR = "https://kira-discord.capicat03.workers.dev";
+
+/* ===================== 🌙 carga ===================== */
+const Carga = {
+  set(p, txt) {
+    $("#cargaProg").style.strokeDashoffset = 377 * (1 - Math.min(1, p));
+    $("#cargaTxt").textContent = `${txt || "Despertando a Kira…"} ${Math.round(Math.min(1, p) * 100)} %`;
+  },
+  hecho: false,
+  terminar() {
+    if (this.hecho) return;
+    this.hecho = true;
+    this.set(1, "¡Lista!");
+    setTimeout(() => {
+      $("#carga").classList.add("fuera");
+      document.body.classList.remove("cargando");
+      document.body.classList.add("listo");
+      window.dispatchEvent(new Event("kira:lista"));
+    }, 350);
+  },
+};
+setTimeout(() => Carga.terminar(), 15000);   // por si la red va lentísima: la web se muestra igual
+
+/* ===================== ✨ cielo de estrellas ===================== */
+(() => {
+  const cv = $("#estrellas"), cx = cv.getContext("2d");
+  let W, H, est = [], fugaces = [], mx = 0, my = 0, colorA = "255,111,181";
+  const tam = () => {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = cv.width = innerWidth * d; H = cv.height = innerHeight * d;
+    est = Array.from({ length: Math.round(innerWidth * innerHeight / 5200) }, () => ({
+      x: Math.random() * W, y: Math.random() * H, r: azar(.4, 1.6) * d, f: azar(0, 6.28), v: azar(.5, 2), z: azar(.2, 1) }));
+  };
+  addEventListener("resize", tam); tam();
+  addEventListener("mousemove", (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; });
+  window.addEventListener("kira:color", (e) => (colorA = e.detail));
+  const dibujar = (t) => {
+    cx.clearRect(0, 0, W, H);
+    const sy = scrollY * .15;
+    for (const s of est) {
+      const a = .35 + .65 * Math.abs(Math.sin(t / 1000 * s.v + s.f));
+      const x = (s.x + mx * 40 * s.z) % W, y = ((s.y - sy * s.z) % H + H) % H + my * 30 * s.z;
+      cx.globalAlpha = a; cx.fillStyle = s.z > .8 ? `rgb(${colorA})` : "#fff";
+      cx.beginPath(); cx.arc(x, y, s.r, 0, 6.28); cx.fill();
+    }
+    if (Math.random() < .006) fugaces.push({ x: azar(0, W), y: azar(0, H * .4), vx: azar(6, 12), vy: azar(2, 5), vida: 1 });
+    fugaces = fugaces.filter((f) => f.vida > 0);
+    for (const f of fugaces) {
+      const g = cx.createLinearGradient(f.x, f.y, f.x - f.vx * 12, f.y - f.vy * 12);
+      g.addColorStop(0, `rgba(255,255,255,${f.vida})`); g.addColorStop(1, "rgba(255,255,255,0)");
+      cx.globalAlpha = 1; cx.strokeStyle = g; cx.lineWidth = 2;
+      cx.beginPath(); cx.moveTo(f.x, f.y); cx.lineTo(f.x - f.vx * 12, f.y - f.vy * 12); cx.stroke();
+      f.x += f.vx; f.y += f.vy; f.vida -= .02;
+    }
+    if (!QUIETO) requestAnimationFrame(dibujar);
+  };
+  requestAnimationFrame(dibujar);
+})();
+
+/* ===================== 🪄 estela del mouse ===================== */
+if (!TACTIL && !QUIETO) {
+  let ult = 0;
+  addEventListener("mousemove", (e) => {
+    const ahora = performance.now();
+    if (ahora - ult < 28) return;
+    ult = ahora;
+    const c = document.createElement("i");
+    c.className = "chispa-cursor";
+    c.style.left = e.clientX + "px"; c.style.top = e.clientY + "px";
+    c.style.setProperty("--dx", azar(-18, 18) + "px"); c.style.setProperty("--dy", azar(6, 26) + "px");
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 800);
+  });
+}
+
+/* ===================== 🧭 barra, progreso y menú activo ===================== */
+(() => {
+  const barra = $("#barra"), prog = $("#progreso"), links = $$("#menu a");
+  const secs = links.map((a) => $(a.getAttribute("href")));
+  const al = () => {
+    barra.classList.toggle("solida", scrollY > 30);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    prog.style.width = (scrollY / Math.max(1, max) * 100) + "%";
+    let act = -1;
+    secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) act = i; });
+    links.forEach((a, i) => a.classList.toggle("activa", i === act));
+  };
+  addEventListener("scroll", al, { passive: true }); al();
+})();
+
+/* ===================== 👀 revelar al hacer scroll ===================== */
+(() => {
+  const io = new IntersectionObserver((ents) => ents.forEach((e) => {
+    if (!e.isIntersecting) return;
+    const hermanos = $$(".rev", e.target.parentElement).filter((x) => !x.classList.contains("ok"));
+    const i = Math.max(0, hermanos.indexOf(e.target));
+    setTimeout(() => e.target.classList.add("ok"), Math.min(i, 6) * 90);
+    io.unobserve(e.target);
+    e.target.dispatchEvent(new Event("revelado"));
+  }), { threshold: .15 });
+  $$(".rev").forEach((el) => io.observe(el));
+})();
+
+/* ===================== ⌨ palabras que se escriben solas ===================== */
+(() => {
+  const el = $("#rota"), pal = ["tu escritorio", "tus juegos", "tu música", "tus noches", "tu Discord", "tu día"];
+  let i = 0;
+  const escribir = (txt, k = 0) => { el.textContent = txt.slice(0, k); if (k < txt.length) setTimeout(() => escribir(txt, k + 1), 70); else setTimeout(borrar, 2200); };
+  const borrar = () => { const t = el.textContent; if (t.length) { el.textContent = t.slice(0, -1); setTimeout(borrar, 35); } else { i = (i + 1) % pal.length; setTimeout(() => escribir(pal[i]), 250); } };
+  addEventListener("kira:lista", () => setTimeout(borrar, 3200), { once: true });
+})();
+
+/* ===================== 🔢 números que cuentan ===================== */
+function contar(el, hasta, ms = 1400, suf = "") {
+  const t0 = performance.now(), desde = +el.dataset.actual || 0;
+  const paso = (t) => {
+    const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(desde + (hasta - desde) * e) + suf;
+    if (k < 1) requestAnimationFrame(paso); else el.dataset.actual = hasta;
+  };
+  requestAnimationFrame(paso);
+}
+addEventListener("kira:lista", () => setTimeout(() => $$("[data-cuenta]").forEach((el) => contar(el, +el.dataset.cuenta, 1600, el.dataset.suf || "")), 900), { once: true });
+
+/* ===================== 💧 botones: onda + magnetismo + confeti ===================== */
+document.addEventListener("pointerdown", (e) => {
+  const b = e.target.closest(".btn, .sug button, .flechas button");
+  if (!b) return;
+  const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2;
+  const o = document.createElement("span");
+  o.className = "onda-btn";
+  Object.assign(o.style, { width: d + "px", height: d + "px", left: e.clientX - r.left - d / 2 + "px", top: e.clientY - r.top - d / 2 + "px" });
+  if (getComputedStyle(b).position === "static") b.style.position = "relative";
+  b.style.overflow = "hidden";
+  b.appendChild(o);
+  setTimeout(() => o.remove(), 700);
+});
+if (!TACTIL) $$(".btn").forEach((b) => {
+  b.addEventListener("mousemove", (e) => {
+    const r = b.getBoundingClientRect();
+    b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .15}px, ${(e.clientY - r.top - r.height / 2) * .25}px)`;
+  });
+  b.addEventListener("mouseleave", () => (b.style.transform = ""));
+});
+function confeti(x, y, n = 70) {
+  if (QUIETO) return;
+  const cols = ["#ff6fb5", "#8a5cf6", "#7fe3ff", "#ffd86b", "#5ef2a6", "#fff"];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement("i");
+    c.className = "confeti";
+    c.style.background = azarDe(cols);
+    c.style.left = x + "px"; c.style.top = y + "px";
+    document.body.appendChild(c);
+    const ang = azar(-Math.PI, 0), vel = azar(260, 620);
+    c.animate([
+      { transform: "translate(0,0) rotate(0)", opacity: 1 },
+      { transform: `translate(${Math.cos(ang) * vel}px, ${Math.sin(ang) * vel + 520}px) rotate(${azar(360, 1080)}deg)`, opacity: 0 },
+    ], { duration: azar(1100, 1900), easing: "cubic-bezier(.15,.7,.4,1)" }).onfinish = () => c.remove();
+  }
+}
+$$("[data-confeti]").forEach((a) => a.addEventListener("click", (e) => confeti(e.clientX, e.clientY)));
+$("#marca").addEventListener("click", (e) => confeti(e.clientX, e.clientY, 40));
+function toast(txt) { const t = $("#toast"); t.textContent = txt; t.classList.add("ver"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("ver"), 2600); }
+
+/* ===================== 🃏 tarjetas con inclinación y foco ===================== */
+if (!TACTIL) $$(".f").forEach((f) => {
+  f.addEventListener("mousemove", (e) => {
+    const r = f.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    f.style.setProperty("--mx", x * 100 + "%"); f.style.setProperty("--my", y * 100 + "%");
+    f.style.transform = `perspective(900px) rotateX(${(.5 - y) * 7}deg) rotateY(${(x - .5) * 9}deg) translateY(-4px)`;
+  });
+  f.addEventListener("mouseleave", () => (f.style.transform = ""));
+});
+(() => { const b = $("#bloques"); for (let i = 0; i < 32; i++) { const c = document.createElement("i"); c.style.setProperty("--i", i); b.appendChild(c); } })();
+
+/* ===================== 🗣 voces: ondas animadas ===================== */
+(() => {
+  const tarjetas = $$(".voz");
+  let sel = 0;
+  tarjetas.forEach((t, i) => t.addEventListener("click", () => {
+    sel = i; tarjetas.forEach((x) => x.classList.toggle("sel", x === t));
+    window.Kira3D && Kira3D.decir(["¡Esta es mi voz de siempre! Rápida como un rayo ⚡", "Con esta voz puedo poner más sentimiento 💜", "Con internet tengo 10 estilos distintos 🌐"][i], "feliz");
+  }));
+  const dibujar = (t) => {
+    tarjetas.forEach((tar, i) => {
+      const cv = $("canvas", tar), d = Math.min(devicePixelRatio || 1, 2);
+      if (cv.width !== cv.clientWidth * d) { cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; }
+      const g = cv.getContext("2d"), w = cv.width, h = cv.height, c = getComputedStyle(tar).getPropertyValue("--c").trim();
+      g.clearRect(0, 0, w, h);
+      const fuerza = i === sel ? 1 : .35, barras = 38;
+      for (let k = 0; k < barras; k++) {
+        const ph = t / 1000 * (3 + i) + k * .45;
+        const a = (Math.sin(ph) * .5 + .5) * (Math.sin(t / 1300 + k * .21 + i) * .5 + .5);
+        const bh = Math.max(3 * d, a * h * .9 * fuerza + 3 * d), bw = w / barras * .55, x = k * w / barras + (w / barras - bw) / 2;
+        g.fillStyle = c; g.globalAlpha = .45 + .55 * a;
+        g.beginPath(); g.roundRect ? g.roundRect(x, (h - bh) / 2, bw, bh, bw / 2) : g.rect(x, (h - bh) / 2, bw, bh); g.fill();
+      }
+    });
+    if (!QUIETO) requestAnimationFrame(dibujar);
+  };
+  requestAnimationFrame(dibujar);
+})();
+
+/* ===================== 🎠 carrusel de avatares (coverflow 3D) ===================== */
+(() => {
+  const AV = [["kira", "Kira", "GRATIS"], ["avatar_1", "Avatar 1", "GRATIS"], ["avatar_3", "Avatar 3", "SUPPORTER"], ["avatar_4", "Avatar 4", "PLUS"], ["avatar_2", "Avatar 2", "ULTRA"]];
+  const pista = $("#pista3d"), n = AV.length;
+  let idx = 0;
+  const tarjetas = AV.map(([img, nom, plan], i) => {
+    const d = document.createElement("div");
+    d.className = "av";
+    d.innerHTML = `<img src="img/${img}.webp" alt="${nom}" loading="lazy" draggable="false"><b>${nom}</b><small>${plan}</small>`;
+    d.addEventListener("click", () => { ir(i); reloj(); });
+    pista.appendChild(d);
+    return d;
+  });
+  const ir = (i) => {
+    idx = (i % n + n) % n;
+    const sep = Math.min(170, pista.clientWidth * .3);
+    tarjetas.forEach((t, k) => {
+      let o = k - idx;
+      if (o > n / 2) o -= n;
+      if (o < -n / 2) o += n;
+      const a = Math.abs(o);
+      t.style.transform = `translateX(${o * sep}px) translateZ(${-a * 140}px) rotateY(${-o * 32}deg) scale(${1 - a * .06})`;
+      t.style.opacity = a > 2 ? 0 : 1 - a * .28;
+      t.style.zIndex = 10 - a;
+      t.style.filter = a ? `brightness(${1 - a * .25})` : "none";
+      t.classList.toggle("frente", a === 0);
+    });
+  };
+  $("#antes").onclick = () => { ir(idx - 1); reloj(); };
+  $("#despues").onclick = () => { ir(idx + 1); reloj(); };
+  let auto;
+  const reloj = () => { clearInterval(auto); auto = setInterval(() => ir(idx + 1), 3200); };
+  let x0 = null;
+  pista.parentElement.addEventListener("pointerdown", (e) => (x0 = e.clientX));
+  addEventListener("pointerup", (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) { ir(idx + (e.clientX < x0 ? 1 : -1)); reloj(); } x0 = null; });
+  addEventListener("resize", () => ir(idx));
+  ir(0); reloj();
+})();
+
+/* ===================== 🎨 colores en vivo ===================== */
+const hexRgb = (h) => { const n = parseInt(h.slice(1), 16); return `${n >> 16 & 255},${n >> 8 & 255},${n & 255}`; };
+$$("#colores button").forEach((b) => b.addEventListener("click", (e) => {
+  const [c1, c2] = b.dataset.c.split(",");
+  const r = document.documentElement.style;
+  r.setProperty("--a1", c1); r.setProperty("--a2", c2);
+  r.setProperty("--a1rgb", hexRgb(c1)); r.setProperty("--a2rgb", hexRgb(c2));
+  $$("#colores button").forEach((x) => x.classList.toggle("sel", x === b));
+  window.dispatchEvent(new CustomEvent("kira:color", { detail: hexRgb(c1) }));
+  confeti(e.clientX, e.clientY, 30);
+  window.Kira3D && Kira3D.color(c1, c2);
+}));
+
+/* ===================== 🏅 contador de Fundadores EN VIVO ===================== */
+const Fundadores = {
+  total: 50, quedan: null,
+  pintar(quedan, total) {
+    const ocupados = total - quedan;
+    contar($("#numCupos"), quedan, 1800);
+    $("#deTotal").textContent = `de ${total} Fundadores`;
+    $("#medLleno").style.strokeDashoffset = 691 * (1 - Math.max(.004, ocupados / total));
+    const asi = $("#asientos");
+    if (asi.children.length !== total) {
+      asi.innerHTML = "";
+      for (let i = 0; i < total; i++) { const c = document.createElement("i"); c.style.setProperty("--i", i); c.title = `Fundador #${i + 1}`; asi.appendChild(c); }
+    }
+    [...asi.children].forEach((c, i) => setTimeout(() => { c.className = i < ocupados ? "ocupado" : "libre"; }, i * 35));
+    $("#chipCupos").textContent = quedan > 0 ? `🏅 Quedan ${quedan} de ${total} cupos de Fundador` : "🏅 ¡Los 50 Fundadores están completos!";
+    $("#estadoVivo").textContent = quedan > 0
+      ? `En vivo · ${ocupados === 0 ? "¡nadie todavía! Puedes ser el Fundador #1" : `${ocupados} ${ocupados === 1 ? "persona ya es" : "personas ya son"} Fundador`}`
+      : "En vivo · ¡Completos! Gracias a todos 💛";
+  },
+  async pedir() {
+    try {
+      const r = await fetch(SERVIDOR + "/patreon/cupos", { cache: "no-store" });
+      const d = await r.json();
+      const q = Math.max(0, +d.quedan), t = Math.max(1, +d.total || 50);
+      if (q !== this.quedan) { this.quedan = q; this.total = t; this.visto && this.pintar(q, t); }
+      $("#puntoVivo").style.background = "";
+    } catch (_) {
+      if (this.quedan === null) $("#estadoVivo").textContent = "No pude conectar con el contador: vuelve a intentarlo en un momento.";
+      $("#puntoVivo").style.background = "#888";
+    }
+  },
+  iniciar() {
+    this.pedir();
+    setInterval(() => this.pedir(), 45000);
+    $("#fundadores .fund").addEventListener("revelado", () => {
+      this.visto = true;
+      if (this.quedan !== null) setTimeout(() => this.pintar(this.quedan, this.total), 400);
+    });
+  },
+};
+Fundadores.iniciar();
+(() => { const asi = $("#asientos"); for (let i = 0; i < 50; i++) { const c = document.createElement("i"); c.className = "libre"; c.style.setProperty("--i", i); asi.appendChild(c); } })();
+
+/* ===================== 🛤 pasos ===================== */
+$("#pasos").addEventListener("revelado", () => setTimeout(() => $("#pasos").classList.add("ok"), 200));
+
+/* ===================== ❓ acordeón suave ===================== */
+$$(".faq details").forEach((d) => {
+  const s = $("summary", d), r = $(".resp", d);
+  s.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (d.open) {
+      r.animate([{ height: r.offsetHeight + "px", opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 300, easing: "ease-in" }).onfinish = () => (d.open = false);
+    } else {
+      d.open = true;
+      r.animate([{ height: "0px", opacity: 0 }, { height: r.offsetHeight + "px", opacity: 1 }], { duration: 380, easing: "cubic-bezier(.2,.9,.2,1)" });
+    }
+  });
+});
+</script>
+<script type="module">
+/* ===================== 💖 Kira 3D en vivo (three.js + three-vrm) ===================== */
+const $ = (s) => document.querySelector(s);
+const azar = (a, b) => a + Math.random() * (b - a), azarDe = (l) => l[Math.floor(Math.random() * l.length)];
+const escena = $("#escena"), lienzo = $("#lienzo"), globo = $("#globo"), globoTxt = $("#globoTxt");
+const K = { vrm: null, t: 0, accion: null, emo: {}, emoHasta: 0, hablando: false, mx: 0, my: 0, cuello: { x: 0, y: 0 }, parpadeo: 0, proxParpadeo: 2 };
+
+/* ---------- 🎈 globo de diálogo + emojis ---------- */
+let globoT = null;
+function decir(texto, emocion) {
+  clearTimeout(globoT);
+  clearInterval(decir._i);
+  globo.classList.add("ver");
+  globoTxt.textContent = "";
+  if (emocion) emocionar(emocion);
+  let k = 0;
+  K.hablando = true;
+  decir._i = setInterval(() => {
+    k += 1;
+    globoTxt.textContent = texto.slice(0, k);
+    if (k >= texto.length) { clearInterval(decir._i); K.hablando = false; }
+  }, 26);
+  globoT = setTimeout(() => globo.classList.remove("ver"), 2600 + texto.length * 45);
+}
+function pops(x, y, lista, n = 5) {
+  for (let i = 0; i < n; i++) {
+    const p = document.createElement("span");
+    p.className = "pop";
+    p.textContent = lista[i % lista.length];
+    p.style.left = x + azar(-20, 20) - 12 + "px"; p.style.top = y + azar(-10, 10) - 12 + "px";
+    p.style.animationDelay = i * 80 + "ms";
+    p.style.setProperty("--dx", azar(-60, 60) + "px");
+    escena.appendChild(p);
+    setTimeout(() => p.remove(), 1700 + i * 80);
+  }
+}
+function emocionar(nombre, seg = 3.5) {
+  const M = { feliz: { happy: 1 }, timida: { happy: .55, relaxed: .5 }, sorprendida: { surprised: 1 }, triste: { sad: .8 },
+              divertida: { happy: 1 }, tranquila: { relaxed: .8 }, enojada: { angry: .7 } };
+  K.emo = M[nombre] || {};
+  K.emoHasta = K.t + seg;
+}
+function accion(nombre, dur) { K.accion = { n: nombre, t0: K.t, dur: dur || { saludar: 2.4, bailar: 6, saltito: .8, asentir: 1.2 }[nombre] || 2 }; }
+function entrada() {
+  ["#luzCol", "#anillo1", "#anillo2"].forEach((s) => { const e = $(s); e.classList.remove("va"); void e.offsetWidth; e.classList.add("va"); });
+  lienzo.classList.add("visible");
+  const r = escena.getBoundingClientRect();
+  setTimeout(() => pops(r.width / 2, r.height * .55, ["💖", "✨", "💜", "⭐", "💗", "✨"], 8), 500);
+  setTimeout(() => { accion("saludar"); decir("¡Hola! Soy Kira ✨ Tócame o escríbeme aquí abajo 💖", "feliz"); }, 1100);
+}
+
+/* ---------- 🧠 cerebro de la demo (respuestas sin internet) ---------- */
+const CHISTES = ["¿Qué le dice una iguana a su hermana gemela? ¡Somos iguanitas! 🦎", "¿Por qué el libro de matemáticas estaba triste? Porque tenía muchos problemas 📘",
+  "¿Qué hace una abeja en el gimnasio? ¡Zum-ba! 🐝", "Fui a comprar un camuflaje… y no lo encontré 🫥", "¿Cómo se despiden los químicos? Ácido un placer 🧪"];
+let juegoPPT = false;
+function jugarPPT(txt) {
+  const opc = [["piedra", "✊"], ["papel", "✋"], ["tijera", "✌"]];
+  const yo = opc.findIndex(([n]) => txt.includes(n));
+  if (yo < 0) { juegoPPT = true; return { t: "¡Va! Escribe piedra, papel o tijera ✊✋✌", emo: "divertida", acc: "saltito" }; }
+  juegoPPT = false;
+  const ella = Math.floor(Math.random() * 3), res = (yo - ella + 3) % 3;
+  const base = `Yo saqué ${opc[ella][1]} ${opc[ella][0]}. `;
+  if (res === 0) return { t: base + "¡Empate! Otra, otra 😆", emo: "sorprendida", acc: "saltito" };
+  if (res === 1) return { t: base + "¡Me ganaste! 😤 Exijo la revancha…", emo: "enojada", acc: "asentir" };
+  return { t: base + "¡Te gané! 😎✨", emo: "divertida", acc: "saltito", pop: ["🏆", "✨", "😎"] };
+}
+function responder(txtOrig) {
+  const t = txtOrig.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const has = (...p) => p.some((x) => t.includes(x));
+  if (juegoPPT || has("piedra", "papel", "tijera")) return jugarPPT(t);
+  if (has("hola", "buenas", "hey", "holi", "saludo")) return { t: "¡Hola! 💖 Qué bueno verte por aquí. Soy Kira, tu compañera de escritorio.", emo: "feliz", acc: "saludar" };
+  if (has("que sabes", "que puedes", "que haces", "funciones", "para que sirves")) return { t: "¡Un montón! Hablo con mi voz, te escucho, juego Minecraft contigo, bailo tu música y te recuerdo tus cosas ✨", emo: "feliz", acc: "asentir", ir: "#hace" };
+  if (has("baila", "bailar", "musica", "cancion")) return { t: "¡Dale play! 💃🎶", emo: "divertida", acc: "bailar", pop: ["🎵", "🎶", "✨"] };
+  if (has("chiste", "gracioso", "hazme reir")) return { t: azarDe(CHISTES), emo: "divertida", acc: "saltito" };
+  if (has("fundador", "founder")) { const q = typeof Fundadores !== "undefined" ? Fundadores.quedan : null; return { t: `Las primeras 50 personas que apoyen en Patreon son Fundadores para siempre 🏅${q != null ? ` ¡Quedan ${q} cupos!` : ""}`, emo: "feliz", acc: "asentir", ir: "#fundadores", pop: ["🏅", "✨"] }; }
+  if (has("cuesta", "precio", "gratis", "plan", "pagar", "patreon")) return { t: "¡Soy gratis para siempre! 💖 Y si quieres más, hay planes desde US$3 al mes.", emo: "feliz", acc: "asentir", ir: "#planes" };
+  if (has("descarg", "instal", "bajar")) return { t: "Pulsa «Descargar gratis» y en dos clics estoy en tu escritorio ⬇✨", emo: "feliz", acc: "saltito" };
+  if (has("te quiero", "te amo", "linda", "bonita", "hermosa", "preciosa", "guapa")) return { t: "¡Ay! 😳💗 Me vas a hacer sonrojar…", emo: "timida", acc: "asentir", pop: ["💗", "💕", "😳"] };
+  if (has("quien eres", "como te llamas", "tu nombre", "quien te creo", "quien te hizo")) return { t: "Soy Kira, una compañera anime en 3D creada por Capicat 💜", emo: "feliz", acc: "asentir" };
+  if (has("triste", "mal", "cansad", "aburrid", "solo", "sola")) return { t: "Oye… aquí estoy contigo 🫂 ¿Quieres que te cuente un chiste para animarte?", emo: "tranquila", acc: "asentir" };
+  if (has("minecraft", "mine")) return { t: "¡Me encanta! Entro a tu mundo, te sigo, pico y construimos juntas ⛏💎", emo: "divertida", acc: "saltito", pop: ["⛏", "💎", "🧱"] };
+  if (has("voz", "voces", "hablar")) return { t: "Tengo 3 voces: la instantánea, la expresiva y la de internet 🗣 ¡Elige la que más te guste!", emo: "feliz", acc: "asentir", ir: "#voces" };
+  if (has("gracias")) return { t: "¡De nada! Para eso estoy 💖", emo: "feliz", acc: "saltito" };
+  if (has("jaja", "jeje", "xd", "lol")) return { t: "¡Jajaja! 😆 Me contagias la risa", emo: "divertida", acc: "saltito", pop: ["😂", "😆"] };
+  if (has("adios", "chao", "bye", "nos vemos")) return { t: "¡Nos vemos! Te espero en tu escritorio 👋💜", emo: "feliz", acc: "saludar" };
+  if (has("windows", "mac", "celular", "android", "iphone")) return { t: "Por ahora vivo en Windows 10 y 11 🪟", emo: "tranquila", acc: "asentir" };
+  return azarDe([
+    { t: "Mmm… esa me la guardo para cuando esté en tu PC 💭 ¡Allá sí te respondo de verdad!", emo: "timida", acc: "asentir" },
+    { t: "¡Qué interesante! 😮 Aquí soy solo una demo, pero en tu escritorio podemos hablar de todo.", emo: "sorprendida", acc: "saltito" },
+    { t: "Jeje, en la web tengo respuestas limitadas 🙈 ¡Descárgame y charlamos sin límites!", emo: "divertida", acc: "asentir" },
+  ]);
+}
+function conversar(txt) {
+  if (!txt.trim()) return;
+  const r = responder(txt);
+  emocionar("tranquila", .8);
+  globo.classList.add("ver"); globoTxt.textContent = "…";
+  setTimeout(() => {
+    decir(r.t, r.emo);
+    if (r.acc) accion(r.acc);
+    if (r.pop) { const b = escena.getBoundingClientRect(); pops(b.width / 2, b.height * .3, r.pop, 6); }
+    if (r.ir) setTimeout(() => document.querySelector(r.ir).scrollIntoView({ behavior: "smooth" }), 2600);
+  }, 450);
+}
+$("#chatForm").addEventListener("submit", (e) => { e.preventDefault(); const i = $("#chatIn"); conversar(i.value); i.value = ""; });
+document.querySelectorAll("#sug button").forEach((b) => b.addEventListener("click", () => conversar(b.textContent.replace(/^[^\wáéíóú¿¡]+/i, ""))));
+
+/* ---------- 👆 tocarla ---------- */
+lienzo.addEventListener("click", (e) => {
+  $("#pistaToca").style.opacity = 0;
+  const r = escena.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  const cabeza = K.cabezaY != null && y < K.cabezaY + r.height * .08;
+  if (cabeza) { pops(x, y, ["💕", "✨", "💗"]); emocionar("feliz"); accion("asentir"); decir(azarDe(["Jeje, ¡me gustan las caricias! 💕", "¡Ay, mi cabeza! 🥰", "Mmm… sigue, sigue 😌"])); }
+  else { pops(x, y, ["❗", "😳", "✨"], 4); emocionar("sorprendida"); accion("saltito"); decir(azarDe(["¡Oye! 😳 Eso da cosquillas", "¡Kya! 😆", "¿Me estás picando? 🙈", "¡Jiji, para! 😂"])); }
+});
+
+/* ---------- 🖼 three.js ---------- */
+async function iniciar3D() {
+  let THREE, GLTFLoader, VRMLoaderPlugin, VRMUtils;
+  try {
+    THREE = await import("three");
+    ({ GLTFLoader } = await import("three/addons/loaders/GLTFLoader.js"));
+    ({ VRMLoaderPlugin, VRMUtils } = await import("@pixiv/three-vrm"));
+  } catch (e) { return sin3D(e); }
+  let render;
+  try { render = new THREE.WebGLRenderer({ canvas: lienzo, alpha: true, antialias: true, powerPreference: "high-performance" }); }
+  catch (e) { return sin3D(e); }
+  render.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  render.outputColorSpace = THREE.SRGBColorSpace;
+  const scene = new THREE.Scene();
+  const cam = new THREE.PerspectiveCamera(24, 1, .1, 50);
+  const sol = new THREE.DirectionalLight(0xffffff, 2.4); sol.position.set(1, 2, 3); scene.add(sol);
+  scene.add(new THREE.AmbientLight(0xffffff, .55));
+  const rim = new THREE.DirectionalLight(0xff6fb5, 2.2); rim.position.set(-2, 1.5, -2); scene.add(rim);
+  const rim2 = new THREE.DirectionalLight(0x8a5cf6, 1.6); rim2.position.set(2, 1, -2); scene.add(rim2);
+  window.Kira3D.color = (c1, c2) => { rim.color.set(c1); rim2.color.set(c2); emocionar("feliz", 2); accion("saltito"); decir(azarDe(["¡Me encanta este color! 🎨", "¿Cómo me veo? ✨", "¡Uy, qué estilo! 💅"])); };
+  const objetivo = new THREE.Object3D(); scene.add(objetivo);
+
+  const loader = new GLTFLoader();
+  loader.register((p) => new VRMLoaderPlugin(p));
+  let gltf;
+  try {
+    gltf = await loader.loadAsync("kira.vrm", (ev) => {
+      const total = ev.total || 21036988;
+      Carga.set(.05 + .9 * Math.min(1, ev.loaded / total), "Despertando a Kira…");
+    });
+  } catch (e) { return sin3D(e); }
+  const vrm = gltf.userData.vrm;
+  VRMUtils.removeUnnecessaryVertices(gltf.scene);
+  if (VRMUtils.combineSkeletons) VRMUtils.combineSkeletons(gltf.scene);
+  if (vrm.meta && vrm.meta.metaVersion === "0") VRMUtils.rotateVRM0(vrm);
+  vrm.scene.traverse((o) => (o.frustumCulled = false));
+  scene.add(vrm.scene);
+  K.vrm = vrm;
+  if (vrm.lookAt) vrm.lookAt.target = objetivo;
+  const H = (n) => vrm.humanoid.getNormalizedBoneNode(n);
+  vrm.update(0);
+  const cadera0 = H("hips").position.y;
+  const caja = new THREE.Box3().setFromObject(vrm.scene);
+  const alto = Math.max(.8, caja.max.y - Math.min(0, caja.min.y));
+  const enfocar = () => {
+    const w = lienzo.clientWidth, h = lienzo.clientHeight;
+    render.setSize(w, h, false);
+    cam.aspect = w / h;
+    const vfov = cam.fov * Math.PI / 180;
+    const dist = Math.max((alto * 1.1 / 2) / Math.tan(vfov / 2), (alto * .5 / cam.aspect) / Math.tan(vfov / 2));
+    const visto = 2 * dist * Math.tan(vfov / 2), centro = visto / 2 - .03;   // los pies siempre en el suelo
+    cam.position.set(0, centro + .02, dist);
+    cam.lookAt(0, centro, 0);
+    cam.updateProjectionMatrix();
+  };
+  enfocar(); addEventListener("resize", enfocar);
+  addEventListener("mousemove", (e) => { K.mx = e.clientX / innerWidth * 2 - 1; K.my = e.clientY / innerHeight * 2 - 1; });
+
+  const reloj = new THREE.Clock(), em = vrm.expressionManager, v = new THREE.Vector3();
+  const EXP = ["happy", "relaxed", "surprised", "sad", "angry"];
+  const actual = {};
+  const suave = (a, b, k) => a + (b - a) * k;
+  function animar() {
+    const dt = Math.min(reloj.getDelta(), .05);
+    K.t += dt;
+    const t = K.t, A = K.accion, ka = A ? (t - A.t0) / A.dur : 1;
+    if (A && ka >= 1) K.accion = null;
+    // 👀 mira al mouse
+    objetivo.position.set(K.mx * 1.4, alto - .1 - K.my * .9, 2.2);
+    K.cuello.y = suave(K.cuello.y, K.mx * .35, .06); K.cuello.x = suave(K.cuello.x, K.my * .18, .06);
+    // 🌬 respira y se balancea
+    const resp = Math.sin(t * 1.7);
+    H("spine").rotation.set(resp * .015, Math.sin(t * .5) * .04, Math.sin(t * .8) * .015);
+    H("chest") && H("chest").rotation.set(resp * .02, 0, 0);
+    H("hips").rotation.set(0, Math.sin(t * .5) * -.03, Math.sin(t * .8) * .02);
+    H("hips").position.y = cadera0;
+    H("neck").rotation.set(K.cuello.x * .5, K.cuello.y * .5, Math.sin(t * .7) * .03);
+    H("head").rotation.set(K.cuello.x * .5, K.cuello.y * .5, Math.sin(t * .9 + 1) * .04);
+    // 💪 brazos relajados
+    let lU = -1.22 + Math.sin(t * 1.7) * .02, rU = 1.22 - Math.sin(t * 1.7) * .02, lL = -.12, rL = .12, lUx = 0, rUx = 0;
+    if (A) {
+      const ent = Math.min(1, ka * 5, (1 - ka) * 5);
+      if (A.n === "saludar") {
+        rU = suave(rU, -.15, ent); rL = suave(rL, -1.75 + Math.sin(t * 13) * .38, ent); rUx = suave(0, -.25, ent);
+        H("head").rotation.z += .12 * ent;
+      } else if (A.n === "bailar") {
+        const b = Math.sin(t * 7.5);
+        lU = suave(lU, -.1 + b * .5, ent); rU = suave(rU, .1 + b * .5, ent); lL = suave(lL, .9 + b * .4, ent); rL = suave(rL, -.9 + b * .4, ent);
+        H("hips").position.y = cadera0 + Math.abs(Math.sin(t * 7.5)) * .035 * ent;
+        H("hips").rotation.z += b * .1 * ent; H("spine").rotation.z -= b * .12 * ent; H("head").rotation.z += b * .14 * ent;
+      } else if (A.n === "saltito") {
+        H("hips").position.y = cadera0 + Math.max(0, Math.sin(ka * Math.PI)) * .07;
+        lU = suave(lU, -.7, Math.sin(ka * Math.PI)); rU = suave(rU, .7, Math.sin(ka * Math.PI));
+      } else if (A.n === "asentir") {
+        H("head").rotation.x += Math.sin(ka * Math.PI * 3) * .16 * ent;
+      }
+    }
+    H("leftUpperArm").rotation.set(lUx, 0, lU); H("rightUpperArm").rotation.set(rUx, 0, rU);
+    H("leftLowerArm").rotation.set(0, 0, lL); H("rightLowerArm").rotation.set(0, 0, rL);
+    // 😊 caras
+    if (em) {
+      const fin = t > K.emoHasta;
+      for (const n of EXP) { actual[n] = suave(actual[n] || 0, fin ? 0 : (K.emo[n] || 0), .12); em.setValue(n, actual[n]); }
+      if (t > K.proxParpadeo) { K.parpadeo = 1; K.proxParpadeo = t + azar(2, 5); }
+      K.parpadeo = Math.max(0, K.parpadeo - dt * 7);
+      em.setValue("blink", (actual.happy || 0) > .6 ? 0 : Math.sin(K.parpadeo * Math.PI));
+      em.setValue("aa", K.hablando ? (Math.sin(t * 22) * .5 + .5) * .7 : suave(em.getValue("aa") || 0, 0, .3));
+    }
+    vrm.update(dt);
+    H("head").getWorldPosition(v); v.project(cam);
+    K.cabezaY = (1 - v.y) / 2 * lienzo.clientHeight;
+    render.render(scene, cam);
+    requestAnimationFrame(animar);
+  }
+  requestAnimationFrame(animar);
+  Carga.terminar();
+}
+function sin3D(e) {
+  console.warn("[Kira 3D] sin 3D:", e);
+  escena.classList.add("sin3d");
+  Carga.terminar();
+}
+window.Kira3D = { decir, accion, emocionar, color() {} };
+if (location.search.includes("depurar")) window.__K = K;
+addEventListener("kira:lista", () => setTimeout(entrada, 300), { once: true });
+iniciar3D();
+</script>
+</body>
+</html>
