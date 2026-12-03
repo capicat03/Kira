@@ -218,6 +218,35 @@ section{position:relative;padding:110px 0}
 @media (max-width:900px){.bento{grid-template-columns:1fr 1fr}.f,.f.w3,.f.w4,.f.w6{grid-column:span 1}.f.w6,.f.w4{grid-column:span 2}}
 @media (max-width:560px){.bento{grid-template-columns:1fr}.f,.f.w3,.f.w4,.f.w6{grid-column:span 1}}
 
+/* ---------- catálogo completo ---------- */
+.todo-cab{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin:70px 0 22px}
+.todo-cab h3{font-size:clamp(22px,2.6vw,32px);font-weight:900}
+.todo-cab h3 b{background:linear-gradient(100deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.buscar{position:relative;flex:0 1 300px}
+.buscar input{width:100%;font:500 15px var(--body);color:#fff;background:rgba(255,255,255,.06);border:0;border-radius:14px;padding:12px 14px 12px 40px;outline:none;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .2s}
+.buscar input:focus{box-shadow:inset 0 0 0 1.5px rgba(var(--a1rgb),.8),0 0 18px -4px rgba(var(--a1rgb),.7)}
+.buscar::before{content:"🔎";position:absolute;left:13px;top:50%;transform:translateY(-50%);font-size:15px;opacity:.7}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filtros button{position:relative;font:700 13px var(--body);color:var(--soft);background:rgba(255,255,255,.05);border:0;border-radius:999px;padding:9px 15px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:all .25s}
+.filtros button:hover{color:#fff;transform:translateY(-2px)}
+.filtros button.sel{color:#fff;background:linear-gradient(100deg,var(--a1),var(--a2));box-shadow:0 8px 24px -8px rgba(var(--a1rgb),.8)}
+.filtros button small{margin-left:6px;opacity:.7;font-weight:800}
+.catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.fn{position:relative;padding:20px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s;animation:fn-entra .55s cubic-bezier(.2,1.2,.4,1) both;animation-delay:var(--d,0ms)}
+.fn:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:inset 0 0 0 1px rgba(var(--a1rgb),.5),0 18px 44px -20px rgba(var(--a1rgb),.7)}
+.fn .e{font-size:28px;display:inline-block;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.fn:hover .e{transform:scale(1.25) rotate(-12deg)}
+.fn h4{font:700 16px var(--display);margin:10px 0 6px}
+.fn p{color:var(--soft);font-size:14px;margin:0}
+.fn .cat{position:absolute;top:16px;right:16px;font:800 10px var(--body);letter-spacing:.1em;padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--dim)}
+.fn .cat.plus{background:rgba(255,207,90,.16);color:var(--oro)}
+.fn::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.08) 50%,transparent 60%);transform:translateX(-100%);transition:transform .8s}
+.fn:hover::after{transform:translateX(100%)}
+@keyframes fn-entra{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.nada{grid-column:1/-1;text-align:center;color:var(--dim);padding:30px}
+.contador-fn{color:var(--dim);font-size:13px;margin-top:16px;text-align:center}
+
 /* ---------- voces ---------- */
 .voces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .voz{position:relative;padding:28px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
@@ -395,7 +424,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <div class="mini-stats fade-up d4">
       <div><b data-cuenta="3">0</b><span>voces</span></div>
       <div><b data-cuenta="25">0</b><span>logros</span></div>
-      <div><b data-cuenta="40" data-suf="+">0</b><span>funciones</span></div>
+      <div><b data-cuenta="50" data-suf="+">0</b><span>funciones</span></div>
       <div><b data-cuenta="100" data-suf=" %">0</b><span>en español</span></div>
     </div>
   </div>
@@ -439,6 +468,12 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <article class="f w2 rev"><div class="ic">🎮</div><h3>Minijuegos y modo juego</h3><p>Trivia, adivinanzas y piedra, papel o tijera. Mientras juegas, te anima.</p></article>
     <article class="f w2 rev"><div class="ic">🔴</div><h3>Discord y directos</h3><p>Sale en tu perfil de Discord y puede ser co-presentadora en OBS.</p></article>
   </div>
+
+  <div class="todo-cab rev"><h3>Todo lo que hace Kira: <b id="totalFn">50+</b> funciones</h3>
+    <label class="buscar"><input id="buscarFn" type="search" placeholder="Busca una función… (ej. música)" aria-label="Buscar función"></label></div>
+  <div class="filtros rev" id="filtrosFn"></div>
+  <div class="catalogo" id="catalogo" aria-live="polite"></div>
+  <p class="contador-fn" id="contadorFn"></p>
 </div></section>
 
 <!-- 🗣 voces -->
@@ -739,6 +774,99 @@ if (!TACTIL) $$(".f").forEach((f) => {
   f.addEventListener("mouseleave", () => (f.style.transform = ""));
 });
 (() => { const b = $("#bloques"); for (let i = 0; i < 32; i++) { const c = document.createElement("i"); c.style.setProperty("--i", i); b.appendChild(c); } })();
+
+/* ===================== 📚 catálogo con TODAS las funciones ===================== */
+(() => {
+  const CATS = { charla: "💬 Charla", voz: "🗣 Voz", escritorio: "🧍 Escritorio", musica: "🎵 Música", juegos: "🎮 Juegos",
+                 pc: "🛡 Tu PC", productividad: "✅ Productividad", creadores: "🔴 Creadores" };
+  const FN = [
+    ["charla", "💬", "Charla con memoria", "Se acuerda de ti, de tus gustos y de lo que le cuentas, de un día para otro."],
+    ["charla", "🧠", "Mente propia", "Siente emociones y necesidades, tiene ánimo propio y decide sola. Puedes ver sus «neuronas vivas»."],
+    ["charla", "💞", "Su vínculo contigo crece", "Mientras más tiempo pasan juntos, más confianza y cariño te tiene."],
+    ["charla", "🎭", "Personalidades", "Dulce, tsundere, divertida, seria… o cámbiala con solo pedírselo."],
+    ["charla", "📖", "Modo rol", "Interpreta personajes en historias contigo: elige un escenario, invéntalo o continúa una historia."],
+    ["charla", "🫂", "Se preocupa por ti", "Te habla sin que se lo pidas: si llevas horas sin descansar, si es tarde o si te nota apagado."],
+    ["charla", "☀", "Resumen de la mañana", "Al encender la PC: clima exacto, tareas, recordatorios y tu racha en una tarjeta animada."],
+    ["charla", "🌙", "Buenas noches", "Una tarjeta nocturna con el resumen de tu día y una despedida."],
+    ["charla", "🏷", "Te llama como quieras", "Dile tu apodo y así te llamará siempre."],
+    ["charla", "✍", "Entiende tus faltas", "«abre discrod» o «gaurda esta cansion»: igual sabe lo que quieres."],
+    ["charla", "🛡", "Charla segura", "Cuida los temas sensibles y nunca dice en voz alta tus datos privados."],
+    ["voz", "⚡", "Voz 1 al instante", "Su voz propia: responde en el acto y funciona sin internet."],
+    ["voz", "💜", "Voz 2 expresiva", "Más natural y con sentimiento: risas, «mmm» y suspiros. Se procesa en tu PC."],
+    ["voz", "🌐", "Voz 3 con internet", "Clara y con 10 estilos para elegir."],
+    ["voz", "👄", "Boca sincronizada", "Su boca se mueve con cada sílaba que dice."],
+    ["voz", "🎶", "Habla como persona", "Pone entonación y emoción, no suena como un GPS."],
+    ["voz", "👂", "Te escucha", "Di «Oye Kira…» y te atiende. El micrófono se procesa 100 % en tu PC."],
+    ["escritorio", "🧍", "Avatar 3D transparente", "Flota sobre tu escritorio con expresiones, pelo y ropa con física y mirada que te sigue."],
+    ["escritorio", "👗", "Avatares y tus VRM", "Varios avatares incluidos y puedes traer los tuyos de VRoid Studio o VRoid Hub."],
+    ["escritorio", "🚶", "Vida propia", "Camina por tu escritorio, se sienta, se estira y se queda dormida cuando te vas."],
+    ["escritorio", "👆", "Reacciona al tocarla", "Cabeza, mejillas, cosquillas… reacciona distinto según dónde la toques."],
+    ["escritorio", "✨", "Estela mágica", "Al arrastrarla deja estrellitas y al soltarla aterriza con un rebote."],
+    ["escritorio", "👀", "Reacciona a lo que haces", "Si abres algo de miedo se tapa los ojos; si juegas, se emociona."],
+    ["escritorio", "🏠", "Su cuarto", "Una habitación acogedora que decoras con muebles que ganas con logros."],
+    ["escritorio", "🎨", "Temas y fondos vivos", "Elige su color, el estilo de la interfaz y fondos animados."],
+    ["escritorio", "🃏", "Tarjeta coleccionable", "Su tarjeta holográfica con tus medallas."],
+    ["escritorio", "🏆", "25 logros", "Medallas por rachas, charlas, sesiones de enfoque, partidas y más."],
+    ["escritorio", "🪽", "Efectos mágicos", "Alas, aura, halo y órbitas de corazones o estrellas.", "plus"],
+    ["musica", "🎵", "Pone tu música", "«Pon…» en Spotify (sin Premium) o YouTube, y controla cualquier reproductor."],
+    ["musica", "🎤", "Modo música", "La letra de lo que suena flota sincronizada sobre su cabeza (13 estilos) y ella la canta."],
+    ["musica", "💃", "Baila al ritmo", "Escucha el audio de tu PC, saca el ritmo y baila con coreografías propias."],
+    ["musica", "🎧", "Comenta tus canciones", "Como una amiga escuchando a tu lado, y recuerda tus gustos musicales."],
+    ["musica", "🎚", "Modo DJ", "Pídele música «a lo humano»: «algo tranquilo para estudiar»."],
+    ["juegos", "⛏", "Minecraft juntas", "Entra a tu mundo como una jugadora más: te sigue, pica, construye y pelea contigo."],
+    ["juegos", "🎮", "Compañera de juegos", "Detecta tus juegos, te anima, se aparta y ahorra recursos para que todo vaya fluido."],
+    ["juegos", "🎲", "Minijuegos", "Piedra, papel o tijera, trivia, adivinanzas, ahorcado, memoria y adivina el número."],
+    ["juegos", "🍿", "Ver videos juntos", "Se sienta a tu lado y comenta YouTube, series, anime o streams."],
+    ["juegos", "📸", "Modo foto", "Poses, fondos, marcos y filtros, con cuenta atrás y flash."],
+    ["pc", "🚀", "Abre apps y webs", "Abre lo que le pidas y usa tu navegador como una persona."],
+    ["pc", "🔊", "Volumen por app", "«Baja Spotify al 30», «silencia Discord», «baja tu voz»."],
+    ["pc", "🤖", "Modo agente", "Hace tareas de varios pasos en tu PC, te muestra cada paso y puedes pararla."],
+    ["pc", "🧩", "Órdenes libres", "Entiende lo que le pides aunque no esté programado y lo hace paso a paso."],
+    ["pc", "⏱", "Vigila y actúa", "«Cuando termine de actualizar Fortnite, apaga la PC»."],
+    ["pc", "🔁", "Rutinas", "«Kira, modo estudio» y hace varias cosas seguidas."],
+    ["pc", "🎓", "Aprende lo que le enseñas", "«Cuando abra Minecraft, pon música épica» y lo recuerda."],
+    ["pc", "🖥", "Ve tu pantalla", "Si se lo pides, mira tu pantalla para ayudarte."],
+    ["pc", "🌐", "Traductora flotante", "Selecciona un texto, pulsa Ctrl+Alt+T y aparece traducido junto al mouse."],
+    ["pc", "🔐", "Permisos", "Como en el celular: tú decides qué puede hacer y siempre te pregunta antes."],
+    ["pc", "💾", "Copias de seguridad", "Su memoria y tus ajustes se respaldan solos: nunca se pierden."],
+    ["pc", "⌨", "Atajo global", "Llámala con un atajo de teclado desde cualquier programa."],
+    ["productividad", "✅", "Tareas", "Apunta tareas por voz o escritas y te ayuda a sacarlas."],
+    ["productividad", "⏰", "Recordatorios y alarmas", "Te avisa con su voz y una notificación bonita junto a ella."],
+    ["productividad", "🎯", "Concentración total", "Bloquea distracciones y te acompaña en silencio, con descansos."],
+    ["productividad", "⛅", "Clima exacto", "El clima de donde estás, sin cuentas ni claves."],
+    ["creadores", "🔴", "Co-presentadora de directos", "Lee el chat de Twitch, YouTube y Kick y contesta en voz."],
+    ["creadores", "🎙", "Comentarista en vivo", "Mira tu pantalla como si viera tu stream y reacciona."],
+    ["creadores", "🎥", "Kira en OBS", "Sale en OBS con fondo transparente, sincronizada con la de tu escritorio."],
+    ["creadores", "🎬", "Estudio de videos", "Graba videos verticales para TikTok, Reels y Shorts."],
+    ["creadores", "💜", "Estado en Discord", "Tus amigos ven en tu perfil lo que hacen juntos."],
+  ];
+  const grid = $("#catalogo"), filtros = $("#filtrosFn"), buscar = $("#buscarFn");
+  let cat = "todo";
+  $("#totalFn").textContent = FN.length;
+  const btn = (clave, nombre, n) => { const b = document.createElement("button"); b.dataset.c = clave; b.innerHTML = `${nombre}<small>${n}</small>`; filtros.appendChild(b); return b; };
+  btn("todo", "✨ Todo", FN.length).classList.add("sel");
+  Object.entries(CATS).forEach(([k, v]) => btn(k, v, FN.filter((f) => f[0] === k).length));
+  const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const pintar = () => {
+    const q = norm(buscar.value.trim());
+    const lista = FN.filter((f) => (cat === "todo" || f[0] === cat) && (!q || norm(f[2] + " " + f[3]).includes(q)));
+    grid.innerHTML = lista.length ? "" : '<div class="nada">No encontré esa función 🙈 Prueba con otra palabra.</div>';
+    lista.forEach(([c, e, t, d, plus], i) => {
+      const a = document.createElement("article");
+      a.className = "fn";
+      a.style.setProperty("--d", Math.min(i, 24) * 35 + "ms");
+      a.innerHTML = `<span class="cat${plus ? " plus" : ""}">${plus ? "KIRA PLUS" : CATS[c].split(" ").slice(1).join(" ").toUpperCase()}</span><span class="e">${e}</span><h4>${t}</h4><p>${d}</p>`;
+      grid.appendChild(a);
+    });
+    $("#contadorFn").textContent = `Mostrando ${lista.length} de ${FN.length} funciones`;
+  };
+  filtros.addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    cat = b.dataset.c; $$("button", filtros).forEach((x) => x.classList.toggle("sel", x === b)); pintar();
+  });
+  buscar.addEventListener("input", pintar);
+  pintar();
+})();
 
 /* ===================== 🗣 voces: ondas animadas ===================== */
 (() => {
