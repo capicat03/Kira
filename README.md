@@ -11,15 +11,30 @@
 ![Licencia](https://img.shields.io/badge/C%C3%B3digo-GPL--3.0-3ddc97?style=for-the-badge)
 ![Código abierto](https://img.shields.io/badge/100%25-c%C3%B3digo%20abierto-00c2ff?style=for-the-badge)
 
-Creada por **Capicat** 💜 · **Versión 1.0**
+Creada por **Capicat** 💜 · **Versión 1.0.3**
 
-**[🌐 Página de Kira](https://capicat03.github.io/Kira/)** · **[⬇ Descargar Kira](https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe)** · **[💜 Patreon](https://www.patreon.com/cw/CapiCat)** · **[💬 Discord](https://discord.gg/mb53txuUnX)**
+**[⬇ Descargar Kira](https://github.com/capicat03/Kira/releases/latest)** · **[💜 Patreon](https://www.patreon.com/cw/CapiCat)** · **[💬 Discord](https://discord.gg/mb53txuUnX)**
 
 </div>
 
 ---
 
-## 💫 Qué hace Kira · 59 funciones
+## 🆕 Novedades de la 1.0.3
+
+| | |
+|:-:|---|
+| ⚡ | **Más fluida** y aparece más rápido al abrirla. |
+| 👋 | **Despedida animada** al cerrarla, sin quedarse trabada. |
+| 👂 | **Oído mucho más preciso**: entiende aunque hables bajito o haya ruido, y ya no se inventa frases. |
+| 🧠 | **Sigue el hilo**: «dame más información», «¿y por qué?»… y si no te entendió, te pregunta. |
+| 📈 | **Monitor del PC** junto a ella: FPS, CPU, gráfica, temperaturas y memoria (arrástralo a donde quieras). |
+| 🚀 | **Modo full rendimiento**: Kira se aparta y solo queda el monitor. |
+| 🪶 | **Modo Ligero** para PCs de pocos recursos. |
+| 🎶 | **«Pon Bad Bunny»** (o cualquier artista): una lista distinta de sus canciones cada vez. |
+| 💜 | **Discord más bonito**: portada de cada canción y lo que estás haciendo («💻 Programando», «📺 Viendo YouTube»…). |
+| 🐱 | **Pat pat**: acaríciale la cabeza y aparece una mano que hace «pat, pat». |
+
+## 💫 Qué hace Kira · 66 funciones
 
 > Toca cada categoría para abrirla 👇
 
@@ -43,7 +58,7 @@ Creada por **Capicat** 💜 · **Versión 1.0**
 </details>
 
 <details>
-<summary><b>🗣️ Voz y oído</b> · 6 funciones</summary>
+<summary><b>🗣️ Voz y oído</b> · 7 funciones</summary>
 
 | | Función | Qué hace |
 |:-:|---|---|
@@ -52,12 +67,13 @@ Creada por **Capicat** 💜 · **Versión 1.0**
 | 🌐 | **Voz 3 con internet** | Clara y con 10 estilos para elegir. |
 | 👄 | **Boca sincronizada** | Su boca se mueve con cada sílaba que dice. |
 | 🎶 | **Habla como persona** | Pone entonación y emoción, no suena como un GPS. |
-| 👂 | **Te escucha** | Di «Oye Kira…» y te atiende. El micrófono se procesa 100 % en tu PC. |
+| 👂 | **Te escucha** | Di «Oye Kira…» y te atiende. Entiende clarito aunque hables bajito o haya ruido, y no se inventa frases; lo que hablas sin nombrarla se queda en tu PC. |
+| 🧪 | **Probar micrófono** | Te escucha hasta que hagas una pausa y te muestra lo que entendió. |
 
 </details>
 
 <details>
-<summary><b>🧍 Vida en tu escritorio</b> · 11 funciones</summary>
+<summary><b>🧍 Vida en tu escritorio</b> · 13 funciones</summary>
 
 | | Función | Qué hace |
 |:-:|---|---|
@@ -65,6 +81,8 @@ Creada por **Capicat** 💜 · **Versión 1.0**
 | 👗 | **Avatares y tus VRM** | Varios avatares incluidos y puedes traer los tuyos de VRoid Studio o VRoid Hub. |
 | 🚶 | **Vida propia** | Camina por tu escritorio, se sienta, se estira y se queda dormida cuando te vas. |
 | 👆 | **Reacciona al tocarla** | Cabeza, mejillas, cosquillas… reacciona distinto según dónde la toques. |
+| 🐱 | **Pat pat** | Acaríciale la cabeza: aparece una manita y suena «pat, pat, pat». |
+| 👋 | **Despedida animada** | Al cerrarla te dice adiós con un cartel, anillos de luz y un remolino de estrellas. |
 | ✨ | **Estela mágica** | Al arrastrarla deja estrellitas y al soltarla aterriza con un rebote. |
 | 👀 | **Reacciona a lo que haces** | Si abres algo de miedo se tapa los ojos; si juegas, se emociona. |
 | 🏠 | **Su cuarto** | Una habitación acogedora que decoras con muebles que ganas con logros. |
@@ -76,12 +94,13 @@ Creada por **Capicat** 💜 · **Versión 1.0**
 </details>
 
 <details>
-<summary><b>🎵 Música</b> · 5 funciones</summary>
+<summary><b>🎵 Música</b> · 6 funciones</summary>
 
 | | Función | Qué hace |
 |:-:|---|---|
 | 🎵 | **Pone tu música** | «Pon…» en Spotify (sin Premium) o YouTube, y controla cualquier reproductor. |
-| 🎤 | **Modo música** | La letra de lo que suena flota sincronizada sobre su cabeza (13 estilos) y ella la canta. |
+| 🎶 | **Listas por artista** | «Pon Bad Bunny»: una lista distinta de sus canciones cada vez, sin repetir las últimas. |
+| 🎤 | **Modo música** | La letra de lo que suena flota sincronizada sobre su cabeza (13 estilos), con la versión exacta de la canción, y ella la canta. |
 | 💃 | **Baila al ritmo** | Escucha el audio de tu PC, saca el ritmo y baila con coreografías propias. |
 | 🎧 | **Comenta tus canciones** | Como una amiga escuchando a tu lado, y recuerda tus gustos musicales. |
 | 🎚️ | **Modo DJ** | Pídele música «a lo humano»: «algo tranquilo para estudiar». |
@@ -102,7 +121,7 @@ Creada por **Capicat** 💜 · **Versión 1.0**
 </details>
 
 <details>
-<summary><b>🛡️ Tu PC (siempre con permiso)</b> · 12 funciones</summary>
+<summary><b>🛡️ Tu PC (siempre con permiso)</b> · 15 funciones</summary>
 
 | | Función | Qué hace |
 |:-:|---|---|
@@ -118,6 +137,9 @@ Creada por **Capicat** 💜 · **Versión 1.0**
 | 🔐 | **Permisos** | Como en el celular: tú decides qué puede hacer y siempre te pregunta antes. |
 | 💾 | **Copias de seguridad** | Su memoria y tus ajustes se respaldan solos: nunca se pierden. |
 | ⌨️ | **Atajo global** | Llámala con un atajo de teclado desde cualquier programa. |
+| 📈 | **Monitor del PC** | Un cuadrito junto a ella con FPS, CPU, gráfica, temperaturas y memoria. Arrástralo a donde quieras. |
+| 🚀 | **Modo full rendimiento** | Kira se aparta del todo y solo queda el monitor: tu PC rinde al máximo. |
+| 🪶 | **Modo Ligero** | Para PCs de pocos recursos: sin animaciones, fondos quietos y menos RAM. |
 
 </details>
 
@@ -142,7 +164,7 @@ Creada por **Capicat** 💜 · **Versión 1.0**
 | 🎙️ | **Comentarista en vivo** | Mira tu pantalla como si viera tu stream y reacciona. |
 | 🎥 | **Kira en OBS** | Sale en OBS con fondo transparente, sincronizada con la de tu escritorio. |
 | 🎬 | **Estudio de videos** | Graba videos verticales para TikTok, Reels y Shorts. |
-| 💜 | **Estado en Discord** | Tus amigos ven en tu perfil lo que hacen juntos. |
+| 💜 | **Estado en Discord** | La canción con su portada, o lo que estás haciendo («💻 Programando», «📺 Viendo YouTube»…), sin mostrar nada privado. |
 
 </details>
 
@@ -159,9 +181,10 @@ Kira es **gratis**. Si quieres más mensajes al día, más avatares o contenido 
 
 🏅 **Las primeras 50 personas** que apoyen son **Fundadores**: título para siempre en Discord y en Kira, y **1 mes de Kira Plus de regalo**.
 
-### 🛠 Código fuente (para desarrolladores)
-Descarga **`codigo_fuente_Kira_1.0.0.zip`** desde [Releases](https://github.com/capicat03/Kira/releases/latest), descomprímelo y ejecuta:
+### 🛠 Desde el código (para desarrolladores)
 ```bash
+git clone https://github.com/capicat03/Kira.git
+cd Kira
 pip install -r requirements.txt
 python Kira.pyw
 ```
