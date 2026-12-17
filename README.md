@@ -17,23 +17,6 @@ Creada por **Capicat** 💜 · **Versión 1.0.3**
 
 </div>
 
----
-
-## 🆕 Novedades de la 1.0.3
-
-| | |
-|:-:|---|
-| ⚡ | **Más fluida** y aparece más rápido al abrirla. |
-| 👋 | **Despedida animada** al cerrarla, sin quedarse trabada. |
-| 👂 | **Oído mucho más preciso**: entiende aunque hables bajito o haya ruido, y ya no se inventa frases. |
-| 🧠 | **Sigue el hilo**: «dame más información», «¿y por qué?»… y si no te entendió, te pregunta. |
-| 📈 | **Monitor del PC** junto a ella: FPS, CPU, gráfica, temperaturas y memoria (arrástralo a donde quieras). |
-| 🚀 | **Modo full rendimiento**: Kira se aparta y solo queda el monitor. |
-| 🪶 | **Modo Ligero** para PCs de pocos recursos. |
-| 🎶 | **«Pon Bad Bunny»** (o cualquier artista): una lista distinta de sus canciones cada vez. |
-| 💜 | **Discord más bonito**: portada de cada canción y lo que estás haciendo («💻 Programando», «📺 Viendo YouTube»…). |
-| 🐱 | **Pat pat**: acaríciale la cabeza y aparece una mano que hace «pat, pat». |
-
 ## 💫 Qué hace Kira · 66 funciones
 
 > Toca cada categoría para abrirla 👇
