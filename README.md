@@ -11,7 +11,7 @@
 ![Licencia](https://img.shields.io/badge/C%C3%B3digo-GPL--3.0-3ddc97?style=for-the-badge)
 ![Código abierto](https://img.shields.io/badge/100%25-c%C3%B3digo%20abierto-00c2ff?style=for-the-badge)
 
-Creada por **Capicat** 💜 · **Versión 1.0.3**
+Creada por **Capicat** 💜 · **Versión 1.0.4**
 
 **[⬇ Descargar Kira](https://github.com/capicat03/Kira/releases/latest)** · **[💜 Patreon](https://www.patreon.com/cw/CapiCat)** · **[💬 Discord](https://discord.gg/mb53txuUnX)**
 
