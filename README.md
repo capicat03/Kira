@@ -191,7 +191,8 @@ Kira baila sola con un baile procedural. Para bailes reales, descarga animacione
 
 - Todo tu historial, memoria, ajustes y claves se guardan **en tu PC**, en `config/`, `data/` y `cache/`.
 - Kira Nube recibe solo lo necesario para responderte y **no guarda tus mensajes**. Más detalles en [PRIVACIDAD.md](PRIVACIDAD.md).
-- La **Voz 1** y el micrófono funcionan **sin internet**.
+- La **Voz 1** funciona **sin internet**.
+- **Micrófono:** con «Oído preciso» (viene activado), solo se envían las frases que le dices a Kira para pasarlas a texto, y no se guardan. Si lo apagas en *Configuración › Micrófono*, todo se queda en tu PC.
 - Al usar Kira aceptas los [Términos de uso](TERMINOS.md).
 
 ## 🛠 Hecho con
