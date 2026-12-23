@@ -12,7 +12,11 @@
 
 Creada por **Capicat** 💜 · **Versión 1.0.5**
 
-**[⬇ DESCARGAR KIRA GRATIS (un solo archivo)](https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe)** · **[🌐 Página web](https://capicat03.github.io/Kira/)** · **[💜 Patreon](https://www.patreon.com/cw/CapiCat)** · **[💬 Discord](https://discord.gg/mb53txuUnX)**
+[![Descargar Kira para Windows](https://img.shields.io/badge/%E2%AC%87%20DESCARGAR%20KIRA-Gratis%20para%20Windows-ff4fa3?style=for-the-badge&labelColor=7b5cff)](https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe)
+
+**Un solo archivo (unos 440 MB): ábrelo y listo.** Siempre baja la versión más nueva.
+
+**[🌐 Página web](https://capicat03.github.io/Kira/)** · **[💜 Patreon](https://www.patreon.com/cw/CapiCat)** · **[💬 Discord](https://discord.gg/mb53txuUnX)**
 
 </div>
 
@@ -25,6 +29,15 @@ Creada por **Capicat** 💜 · **Versión 1.0.5**
 3. Pulsa **Aceptar e instalar** y escribe tu nombre. Kira aparece sola. 💜
 
 **¿Ya la tienes?** No hagas nada: se actualiza sola y conserva tus recuerdos y ajustes.
+
+| En la página de versiones verás más archivos | ¿Lo necesito? |
+|---|:-:|
+| `KiraSetup.exe` | ✅ **Sí, solo este** |
+| `kira_actualizacion.zip` | ❌ Lo usa Kira por dentro para actualizarse |
+| Los que terminan en `.sig` | ❌ Son firmas de seguridad |
+| `Source code` | ❌ Los agrega GitHub automáticamente: es una copia de esta página, no sirve para instalar Kira |
+
+¿Te trabaste? Pregunta en el [Discord](https://discord.gg/mb53txuUnX) y te ayudamos.
 
 ---
 
