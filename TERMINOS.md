@@ -1,6 +1,6 @@
 # Términos de uso de Kira
 
-*Última actualización: 2 de diciembre de 2026 · Kira 1.0*
+*Última actualización: 23 de diciembre de 2026 · Kira 1.0.5*
 
 ¡Hola! Estos términos explican las reglas para usar **Kira**, la asistente 3D de escritorio creada por **Capicat**. Al instalar o usar Kira, aceptas estos términos. Si no estás de acuerdo, no la uses.
 
@@ -13,9 +13,11 @@ Kira es un programa para Windows que muestra un personaje 3D en tu escritorio. C
 - Al instalar Kira confirmas que cumples lo anterior. Si una madre, padre o tutor cree que un menor de 13 años está usando Kira, puede desinstalarla (borrando sus datos) y escribirle a Capicat.
 - Para apoyar a Kira en Patreon tienes que cumplir las condiciones de Patreon. Una de ellas es ser mayor de edad para pagar.
 
-## 3. Gratis, código abierto y contenido
-- **Kira es gratis.** Su **código** es software libre bajo la licencia **GPL-3.0** (archivo `LICENSE`).
-- Los **avatares, voces, bailes, imágenes y la marca «Kira» / «Capicat»** no son software libre. Tienen su propia licencia (archivo `LICENCIA-CONTENIDO.md`): puedes usarlos **dentro de Kira**, pero no sacarlos, venderlos ni repartirlos fuera de ella.
+## 3. Uso gratuito y derechos de autor
+- **Kira es gratis** para uso personal en tu PC. Es un proyecto independiente de **Capicat** (© 2026).
+- El **nombre «Kira», la marca «Capicat», los logotipos, el avatar oficial y las voces** tienen **todos los derechos reservados**. Junto con el resto del contenido (otros avatares, bailes e imágenes) se rigen por el archivo `LICENCIA-CONTENIDO.md`: puedes usarlos **dentro de Kira**, pero no extraerlos, venderlos, redistribuirlos ni usarlos en otro proyecto.
+- **No se permite** publicar copias o versiones de Kira con su nombre, su imagen o su voz, ni hacerse pasar por Kira o por Capicat.
+- Kira usa componentes de software libre con licencia GPL. Por esa razón, el **código del programa** se distribuye bajo la licencia **GPL-3.0** (archivo `LICENSE`), que no concede derechos sobre el nombre, la imagen, las voces ni el contenido. El código de los servidores de Kira es privado.
 - Puedes hacer **vídeos, directos y capturas** con Kira, también en canales con anuncios o monetizados. ¡Se agradece mencionar a Kira y a Capicat!
 
 ## 4. Planes: Gratis, Supporter, Plus y Ultra

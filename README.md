@@ -4,24 +4,44 @@
 
 # ✨ Kira — tu asistente 3D de escritorio
 
-**Una compañera anime que vive en tu escritorio de Windows: habla, te escucha, baila con tu música y maneja tu PC… siempre pidiéndote permiso.**
+**Una asistente que vive en tu escritorio de Windows: habla, te escucha, baila con tu música, hace tus trabajos del colegio y maneja tu PC… siempre pidiéndote permiso.**
 
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-7b5cff?style=for-the-badge&logo=windows&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-ff6fb5?style=for-the-badge&logo=python&logoColor=white)
-![Licencia](https://img.shields.io/badge/C%C3%B3digo-GPL--3.0-3ddc97?style=for-the-badge)
-![Código abierto](https://img.shields.io/badge/100%25-c%C3%B3digo%20abierto-00c2ff?style=for-the-badge)
+![Derechos](https://img.shields.io/badge/%C2%A9%202026-Capicat-3ddc97?style=for-the-badge)
 
 Creada por **Capicat** 💜 · **Versión 1.0.5**
 
-[![Descargar Kira para Windows](https://img.shields.io/badge/%E2%AC%87%20DESCARGAR%20KIRA-Gratis%20para%20Windows-ff4fa3?style=for-the-badge&labelColor=7b5cff)](https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe)
-
-**Un solo archivo (unos 500 MB): ábrelo y listo.** Siempre baja la versión más nueva.
-
-**[🌐 Página web](https://capicat03.github.io/Kira/)** · **[💜 Patreon](https://www.patreon.com/cw/CapiCat)** · **[💬 Discord](https://discord.gg/mb53txuUnX)**
+**[⬇ DESCARGAR KIRA GRATIS (un solo archivo)](https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe)** · **[🌐 Página web](https://capicat03.github.io/Kira/)** · **[💜 Patreon](https://www.patreon.com/cw/CapiCat)** · **[💬 Discord](https://discord.gg/mb53txuUnX)**
 
 </div>
 
-## 💫 Qué hace Kira · 66 funciones
+---
+
+## 🚀 Instálala en 3 pasos
+
+1. **[Toca aquí para descargarla](https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe)** y abre el archivo.
+2. ¿Windows dice «Windows protegió su PC»? Toca **Más información** › **Ejecutar de todas formas**. (Sale con casi todos los programas nuevos de creadores independientes.)
+3. Pulsa **Aceptar e instalar** y escribe tu nombre. Kira aparece sola. 💜
+
+**¿Ya la tienes?** No hagas nada: se actualiza sola y conserva tus recuerdos y ajustes.
+
+---
+
+## 🆕 Novedades de la 1.0.5
+
+| | |
+|:-:|---|
+| ⚡ | **Se instala con un clic** y se actualiza sola al cerrarla. |
+| 🎨 | **Trabajos visuales para el colegio**: mapas conceptuales y mentales, líneas de tiempo, infografías, FODA, folletos… 17 tipos, en Word o PowerPoint. |
+| 📄 | **Word y PowerPoint más bonitos**, con diseños nuevos y fotos que no se repiten. |
+| 🎵 | **17 estilos de letra animados** en el modo música, cuadrados con la canción de verdad. |
+| 🎡 | **Rueda de canciones** para elegir qué sigue. |
+| 🧠 | **Se conoce entera**: pregúntale qué sabe hacer o pídele que cambie sus propios ajustes. |
+| 🗣️ | **Habla más natural**, sin repetir lo mismo ni inventar cosas. |
+| ⛏️ | **Minecraft**: consigue y cocina su comida, te la comparte y respeta tus corrales. |
+
+## 💫 Qué hace Kira · 65 funciones
 
 > Toca cada categoría para abrirla 👇
 
@@ -31,7 +51,7 @@ Creada por **Capicat** 💜 · **Versión 1.0.5**
 | | Función | Qué hace |
 |:-:|---|---|
 | 💬 | **Charla con memoria** | Se acuerda de ti, de tus gustos y de lo que le cuentas, de un día para otro. |
-| 🧠 | **Mente propia** | Siente emociones y necesidades, tiene ánimo propio y decide sola. Puedes ver sus «neuronas vivas». |
+| 🧠 | **Mente propia** | Siente emociones y necesidades, tiene ánimo propio y decide sola. |
 | 💞 | **Su vínculo contigo crece** | Mientras más tiempo pasan juntos, más confianza y cariño te tiene. |
 | 🎭 | **Personalidades** | Dulce, tsundere, divertida, seria… o cámbiala con solo pedírselo. |
 | 📖 | **Modo rol** | Interpreta personajes en historias contigo: elige un escenario, invéntalo o continúa una historia. |
@@ -60,7 +80,7 @@ Creada por **Capicat** 💜 · **Versión 1.0.5**
 </details>
 
 <details>
-<summary><b>🧍 Vida en tu escritorio</b> · 13 funciones</summary>
+<summary><b>🧍 Vida en tu escritorio</b> · 12 funciones</summary>
 
 | | Función | Qué hace |
 |:-:|---|---|
@@ -72,7 +92,6 @@ Creada por **Capicat** 💜 · **Versión 1.0.5**
 | 👋 | **Despedida animada** | Al cerrarla te dice adiós con un cartel, anillos de luz y un remolino de estrellas. |
 | ✨ | **Estela mágica** | Al arrastrarla deja estrellitas y al soltarla aterriza con un rebote. |
 | 👀 | **Reacciona a lo que haces** | Si abres algo de miedo se tapa los ojos; si juegas, se emociona. |
-| 🏠 | **Su cuarto** | Una habitación acogedora que decoras con muebles que ganas con logros. |
 | 🎨 | **Temas y fondos vivos** | Elige su color, el estilo de la interfaz y fondos animados. |
 | 🃏 | **Tarjeta coleccionable** | Su tarjeta holográfica con tus medallas. |
 | 🏆 | **25 logros** | Medallas por rachas, charlas, sesiones de enfoque, partidas y más. |
@@ -87,7 +106,7 @@ Creada por **Capicat** 💜 · **Versión 1.0.5**
 |:-:|---|---|
 | 🎵 | **Pone tu música** | «Pon…» en Spotify (sin Premium) o YouTube, y controla cualquier reproductor. |
 | 🎶 | **Listas por artista** | «Pon Bad Bunny»: una lista distinta de sus canciones cada vez, sin repetir las últimas. |
-| 🎤 | **Modo música** | La letra de lo que suena flota sincronizada sobre su cabeza (13 estilos), con la versión exacta de la canción, y ella la canta. |
+| 🎤 | **Modo música** | La letra de lo que suena flota sincronizada sobre su cabeza (17 estilos), con la versión exacta de la canción, y ella la canta. |
 | 💃 | **Baila al ritmo** | Escucha el audio de tu PC, saca el ritmo y baila con coreografías propias. |
 | 🎧 | **Comenta tus canciones** | Como una amiga escuchando a tu lado, y recuerda tus gustos musicales. |
 | 🎚️ | **Modo DJ** | Pídele música «a lo humano»: «algo tranquilo para estudiar». |
@@ -155,23 +174,7 @@ Creada por **Capicat** 💜 · **Versión 1.0.5**
 
 </details>
 
-## 🚀 Instalación
-
-1. **[Toca aquí para descargar Kira](https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe)**. Se baja un solo archivo: **`KiraSetup.exe`** (unos 500 MB).
-2. Ábrelo desde tu carpeta de Descargas y pulsa **Instalar**.
-3. Si Windows muestra «Windows protegió su PC», pulsa **Más información › Ejecutar de todas formas**. Sale porque Kira es un proyecto independiente y gratuito, sin certificado de pago.
-4. La primera vez, un asistente te guía: tu nombre, su voz, su avatar y sus permisos.
-
-**¿Ya la tienes?** No descargues nada: Kira busca sola las versiones nuevas. También puedes ir a *Ajustes › Actualizaciones › Buscar ahora*.
-
-| En la página de versiones verás más archivos | ¿Lo necesito? |
-|---|:-:|
-| `KiraSetup.exe` | ✅ **Sí, solo este** |
-| `kira_actualizacion.zip` | ❌ Lo usa Kira por dentro para actualizarse |
-| Los que terminan en `.sig` | ❌ Son firmas de seguridad |
-| `Source code` | ❌ Es el código, para programadores |
-
-¿Te trabaste? Pregunta en el [Discord](https://discord.gg/mb53txuUnX) y te ayudamos.
+## 🎙 Voces y planes
 
 > 🎙 La **Voz 2** se descarga sola la primera vez que la eliges (unos 160 MB) y se procesa en tu PC: según tu equipo, puede tardar un poco en hablar.
 
@@ -179,14 +182,6 @@ Creada por **Capicat** 💜 · **Versión 1.0.5**
 Kira es **gratis**. Si quieres más mensajes al día, más avatares o contenido Premium, puedes apoyarla en [Patreon](https://www.patreon.com/cw/CapiCat): **Supporter US$3 · Plus US$6 · Ultra US$12**. Se activa solo en *Ajustes › Tu plan › «Entrar con Patreon»*.
 
 🏅 **Las primeras 50 personas** que apoyen son **Fundadores**: título para siempre en Discord y en Kira, y **1 mes de Kira Plus de regalo**.
-
-### 🛠 Desde el código (para desarrolladores)
-```bash
-git clone https://github.com/capicat03/Kira.git
-cd Kira
-pip install -r requirements.txt
-python Kira.pyw
-```
 
 ## 💃 Bailes
 
@@ -203,10 +198,14 @@ Kira baila sola con un baile procedural. Para bailes reales, descarga animacione
 
 PyQt5 · three.js + three-vrm · Piper · Applio/RVC · edge-tts · faster-whisper · Cloudflare Workers
 
-## 📜 Licencia
+## ⚖️ Derechos de autor y licencia
 
-- **Código:** [GPL-3.0](LICENSE) — úsalo, apréndelo y mejóralo; si publicas tu versión, también debe ser libre.
-- **Contenido** (avatares, voces, bailes, logos y la marca Kira): [licencia propia](LICENCIA-CONTENIDO.md) — solo dentro de Kira.
-- **Librerías de terceros:** [TERCEROS.md](TERCEROS.md).
+**© 2026 Capicat. Kira es un proyecto independiente, creado y mantenido por Capicat.**
+
+- **El nombre «Kira», la marca Capicat, los logotipos, el avatar oficial y las voces de Kira tienen todos los derechos reservados.** No se permite copiarlos, venderlos, redistribuirlos ni usarlos en otro proyecto. Las condiciones completas están en [LICENCIA-CONTENIDO.md](LICENCIA-CONTENIDO.md).
+- **No se permite** publicar copias o versiones de Kira que usen su nombre, su imagen o su voz, ni presentarse como Kira o como Capicat.
+- **Los servidores de Kira** (Kira Nube, planes y Discord) son privados: su código no se distribuye y solo pueden usarse desde Kira.
+- **Componentes de software libre:** Kira usa librerías con licencia GPL (PyQt5 y Piper). Por esa razón, el código del programa se distribuye bajo la licencia [GPL-3.0](LICENSE). Esa licencia no concede ningún derecho sobre el nombre, la imagen, las voces ni el resto del contenido.
+- Créditos y licencias de terceros: [TERCEROS.md](TERCEROS.md).
 
 Hecha con 💜 por **Capicat**.

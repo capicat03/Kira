@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kira · Tu compañera anime 3D para Windows</title>
-<meta name="description" content="Kira es una compañera anime en 3D que vive en tu escritorio de Windows: habla con su propia voz, te escucha, juega Minecraft contigo, baila tu música y se acuerda de ti. Gratis.">
-<meta property="og:title" content="Kira · Tu compañera anime 3D para Windows">
+<title>Kira · Tu asistente 3D para Windows</title>
+<meta name="description" content="Kira es una asistente en 3D que vive en tu escritorio de Windows: habla con su propia voz, te escucha, juega Minecraft contigo, baila tu música y se acuerda de ti. Gratis.">
+<meta property="og:title" content="Kira · Tu asistente 3D para Windows">
 <meta property="og:description" content="Habla, te escucha, juega contigo y baila tu música. Gratis para Windows 10 y 11.">
 <meta property="og:image" content="https://capicat03.github.io/Kira/img/perfil.jpg">
 <meta property="og:url" content="https://capicat03.github.io/Kira/">
@@ -429,7 +429,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <a class="btn" href="https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe" data-confeti>⬇ Descargar gratis para Windows</a>
       <a class="btn sec" href="#planes">Ver planes</a>
     </div>
-    <p class="nota fade-up d3">Windows 10 y 11 · Gratis para siempre · Sin tarjeta · Versión 1.0 · <a href="https://github.com/capicat03/Kira/releases/latest" target="_blank" rel="noopener" style="color:inherit">Otras descargas</a></p>
+    <p class="nota fade-up d3">Windows 10 y 11 · Gratis para siempre · Sin tarjeta · Versión 1.0.5 · <a href="https://github.com/capicat03/Kira/releases/latest" target="_blank" rel="noopener" style="color:inherit">Otras descargas</a></p>
     <div class="mini-stats fade-up d4">
       <div><b data-cuenta="3">0</b><span>voces</span></div>
       <div><b data-cuenta="25">0</b><span>logros</span></div>
@@ -441,7 +441,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="escena" id="escena" aria-label="Kira en 3D: haz clic para que reaccione o escríbele abajo">
     <div class="halo"></div><div class="suelo"></div><div class="aro"></div>
     <div class="luz-col" id="luzCol"></div><div class="anillo-e" id="anillo1"></div><div class="anillo-e" id="anillo2" style="animation-delay:.25s"></div>
-    <img class="respaldo-img" src="img/kira.webp" alt="Kira, una chica anime con orejas de gato">
+    <img class="respaldo-img" src="img/kira.webp" alt="Kira, asistente 3D con orejas de gato">
     <canvas id="lienzo"></canvas>
     <div class="globo" id="globo"><small>Kira</small><span id="globoTxt"></span></div>
     <div class="pista-toca" id="pistaToca">👆 Tócala</div>
@@ -458,14 +458,14 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 </div>
 
 <div class="cinta" aria-hidden="true"><div id="cintaDiv">
-  <span>Voz propia</span><span>Avatar 3D</span><span>Te escucha</span><span>Minecraft juntas</span><span>Baila tu música</span><span>Recordatorios</span><span>Modo enfoque</span><span>Traductora</span><span>Minijuegos</span><span>25 logros</span><span>Modo foto</span><span>Su cuarto</span><span>Discord</span><span>Directos</span>
+  <span>Voz propia</span><span>Avatar 3D</span><span>Te escucha</span><span>Minecraft juntas</span><span>Baila tu música</span><span>Recordatorios</span><span>Modo enfoque</span><span>Traductora</span><span>Minijuegos</span><span>25 logros</span><span>Modo foto</span><span>Trabajos del colegio</span><span>Discord</span><span>Directos</span>
 </div></div>
 
 <!-- 💡 qué hace -->
 <section id="hace"><div class="env">
   <div class="cab rev"><span class="eti">Qué hace</span><h2>Más que un asistente: <span class="brilla">una compañera</span>.</h2><p>Kira no se queda quieta esperando órdenes. Te saluda en la mañana, se preocupa si llevas horas sin descansar y se acuerda de lo que le cuentas.</p></div>
   <div class="bento">
-    <article class="f w4 rev"><div class="ic">💬</div><h3>Charla de verdad</h3><p>Le hablas o le escribes y te contesta con su voz, con caras de anime y globitos sobre la cabeza. Se acuerda de tus gustos, tus planes y cómo te fue.</p>
+    <article class="f w4 rev"><div class="ic">💬</div><h3>Charla de verdad</h3><p>Le hablas o le escribes y te contesta con su voz, con expresiones y globitos sobre la cabeza. Se acuerda de tus gustos, tus planes y cómo te fue.</p>
       <div class="burbujas"><span>¿Cómo te fue en el examen? 🥺</span><span class="yo">¡Saqué 18!</span><span>¡Sabía que podías! 🎉💖</span></div></article>
     <article class="f w2 rev"><div class="ic">👂</div><h3>Te escucha</h3><p>Di «Oye Kira…» y te atiende sin tocar el teclado.</p><div class="mini-eq"><i></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.35s"></i></div></article>
     <article class="f w2 rev"><div class="ic">⛏</div><h3>Minecraft juntas</h3><p>Entra a tu mundo como una jugadora más: te sigue, pica, construye y pelea contigo.</p><div class="bloques" id="bloques"></div></article>
@@ -473,7 +473,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <article class="f w2 rev"><span class="tag">NUEVO</span><div class="ic">🌐</div><h3>Traductora flotante</h3><p>Selecciona un texto, pulsa Ctrl+Alt+T y aparece traducido junto al mouse.</p></article>
     <article class="f w3 rev"><div class="ic">🛡</div><h3>Maneja tu PC (con permiso)</h3><p>Abre apps, pone música, sube el volumen, busca archivos… y siempre te pregunta antes de hacer algo importante.</p></article>
     <article class="f w3 rev"><div class="ic">⏰</div><h3>Tareas y recordatorios</h3><p>Apunta tareas con la voz, te acompaña en tus sesiones de enfoque y te avisa cuándo descansar.</p></article>
-    <article class="f w2 rev"><span class="tag">NUEVO</span><div class="ic">📸</div><h3>Modo foto y su cuarto</h3><p>Decora su habitación con lo que ganas en logros y tómate fotos con ella.</p></article>
+    <article class="f w2 rev"><span class="tag">NUEVO</span><div class="ic">🎨</div><h3>Trabajos del colegio</h3><p>Mapas conceptuales, líneas de tiempo, infografías, Word y PowerPoint con diseño según el tema.</p></article>
     <article class="f w2 rev"><div class="ic">🎮</div><h3>Minijuegos y modo juego</h3><p>Trivia, adivinanzas y piedra, papel o tijera. Mientras juegas, te anima.</p></article>
     <article class="f w2 rev"><div class="ic">🔴</div><h3>Discord y directos</h3><p>Sale en tu perfil de Discord y puede ser co-presentadora en OBS.</p></article>
   </div>
@@ -567,11 +567,11 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="cab rev"><span class="eti">Empieza</span><h2>En 3 pasos está <span class="brilla">contigo</span>.</h2></div>
   <div class="pasos rev" id="pasos">
     <svg viewBox="0 0 1000 20" preserveAspectRatio="none"><path d="M170 10 Q 335 -10 500 10 T 830 10"/></svg>
-    <div class="paso"><div class="n" data-n="1">⬇</div><h3>Descárgala</h3><p>Un solo archivo con todo incluido. No necesitas instalar nada más.</p></div>
-    <div class="paso"><div class="n" data-n="2">⚙</div><h3>Instálala</h3><p>Dos clics. Te pregunta tu nombre y cómo quieres que sea.</p></div>
-    <div class="paso"><div class="n" data-n="3">💖</div><h3>Salúdala</h3><p>Aparece en tu escritorio con su entrada de luz. ¡Dile hola!</p></div>
+    <div class="paso"><div class="n" data-n="1">⬇</div><h3>Descárgala</h3><p>Un solo archivo con todo incluido: ábrelo cuando termine de bajar.</p></div>
+    <div class="paso"><div class="n" data-n="2">⚙</div><h3>Un clic</h3><p>Pulsa «Aceptar e instalar» y escribe tu nombre mientras se copia.</p></div>
+    <div class="paso"><div class="n" data-n="3">💖</div><h3>Salúdala</h3><p>Aparece sola en tu escritorio, ya sabiendo cómo te llamas.</p></div>
   </div>
-  <div class="aviso-win rev"><span class="ico">🛡️</span><div><b>¿Windows te muestra «Windows protegió tu PC»?</b> Es normal en apps nuevas de creadores independientes. Toca <b>Más información</b> y luego <b>Ejecutar de todas formas</b>. Kira es segura y su código es abierto en GitHub.</div></div>
+  <div class="aviso-win rev"><span class="ico">🛡️</span><div><b>¿Windows dice «Windows protegió su PC»?</b> Es normal en apps nuevas de creadores independientes. Toca <b>Más información</b> y luego <b>Ejecutar de todas formas</b>. Kira es segura y su código es abierto en GitHub.</div></div>
 </div></section>
 
 <!-- ❓ preguntas -->
@@ -583,7 +583,8 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <details class="rev"><summary>¿Puede ver mis cosas o tocar mi PC sin permiso?</summary><div class="resp">No. Kira siempre te pide permiso antes de hacer algo importante en tu PC, y tú decides qué puede hacer en Ajustes. Lee los Términos y la Privacidad en GitHub.</div></details>
     <details class="rev"><summary>¿Cómo activo mi plan?</summary><div class="resp">Apoya en Patreon, abre Kira › Ajustes › Tu plan › «Entrar con Patreon» y dale «Permitir». Kira comprueba tu pago y activa tu plan sola.</div></details>
     <details class="rev"><summary>¿Qué es ser Fundador?</summary><div class="resp">Las primeras 50 personas que apoyen con cualquier plan reciben el rol 🏅 Fundador en Discord y la insignia en Kira para siempre, aunque después dejen de apoyar, y además 1 mes de Kira Plus de regalo.</div></details>
-    <details class="rev"><summary>Windows dice «Windows protegió tu PC», ¿es peligroso?</summary><div class="resp">No. Ese aviso (SmartScreen) sale con casi todas las apps nuevas de creadores independientes hasta que mucha gente las descarga. Toca <b>Más información</b> › <b>Ejecutar de todas formas</b>. Si tu antivirus duda, puedes revisar el código de Kira completo en GitHub.</div></details>
+    <details class="rev"><summary>¿Tengo que actualizarla yo?</summary><div class="resp">No. Kira descarga la versión nueva sola y la pone al cerrarla, sin tocar tus recuerdos ni tus ajustes. Si la quieres ya, toca «Reiniciar y actualizar» en su aviso.</div></details>
+    <details class="rev"><summary>Windows dice «Windows protegió su PC», ¿es peligroso?</summary><div class="resp">No. Ese aviso (SmartScreen) sale con casi todas las apps nuevas de creadores independientes hasta que mucha gente las descarga. Toca <b>Más información</b> › <b>Ejecutar de todas formas</b>. Si tu antivirus duda, puedes revisar el código de Kira completo en GitHub.</div></details>
     <details class="rev"><summary>¿Funciona en Mac o en el celular?</summary><div class="resp">Por ahora solo en Windows 10 y 11.</div></details>
   </div>
 </div></section>
@@ -601,7 +602,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 </main>
 
 <footer><div class="env">
-  <span>© 2026 Kira · Hecha con 💜 por Capicat</span>
+  <span>© 2026 Capicat · Kira, su nombre, su imagen y su voz tienen todos los derechos reservados</span>
   <nav><a href="https://github.com/capicat03/Kira/blob/main/TERMINOS.md" target="_blank" rel="noopener">Términos</a><a href="https://github.com/capicat03/Kira/blob/main/PRIVACIDAD.md" target="_blank" rel="noopener">Privacidad</a><a href="https://discord.gg/mb53txuUnX" target="_blank" rel="noopener">Discord</a><a href="https://www.patreon.com/cw/CapiCat" target="_blank" rel="noopener">Patreon</a><a href="https://github.com/capicat03/Kira" target="_blank" rel="noopener">GitHub</a></nav>
 </div></footer>
 <div class="toast" id="toast"></div>
@@ -792,7 +793,7 @@ if (!TACTIL) $$(".f").forEach((f) => {
                  pc: "🛡 Tu PC", productividad: "✅ Productividad", creadores: "🔴 Creadores" };
   const FN = [
     ["charla", "💬", "Charla con memoria", "Se acuerda de ti, de tus gustos y de lo que le cuentas, de un día para otro."],
-    ["charla", "🧠", "Mente propia", "Siente emociones y necesidades, tiene ánimo propio y decide sola. Puedes ver sus «neuronas vivas»."],
+    ["charla", "🧠", "Mente propia", "Siente emociones y necesidades, tiene ánimo propio y decide sola."],
     ["charla", "💞", "Su vínculo contigo crece", "Mientras más tiempo pasan juntos, más confianza y cariño te tiene."],
     ["charla", "🎭", "Personalidades", "Dulce, tsundere, divertida, seria… o cámbiala con solo pedírselo."],
     ["charla", "📖", "Modo rol", "Interpreta personajes en historias contigo: elige un escenario, invéntalo o continúa una historia."],
@@ -807,20 +808,19 @@ if (!TACTIL) $$(".f").forEach((f) => {
     ["voz", "🌐", "Voz 3 con internet", "Clara y con 10 estilos para elegir."],
     ["voz", "👄", "Boca sincronizada", "Su boca se mueve con cada sílaba que dice."],
     ["voz", "🎶", "Habla como persona", "Pone entonación y emoción, no suena como un GPS."],
-    ["voz", "👂", "Te escucha", "Di «Oye Kira…» y te atiende. El micrófono se procesa 100 % en tu PC."],
+    ["voz", "👂", "Te escucha", "Di «Oye Kira…» y te entiende clarito con su Oído preciso. Lo que hablas sin nombrarla se queda en tu PC."],
     ["escritorio", "🧍", "Avatar 3D transparente", "Flota sobre tu escritorio con expresiones, pelo y ropa con física y mirada que te sigue."],
     ["escritorio", "👗", "Avatares y tus VRM", "Varios avatares incluidos y puedes traer los tuyos de VRoid Studio o VRoid Hub."],
     ["escritorio", "🚶", "Vida propia", "Camina por tu escritorio, se sienta, se estira y se queda dormida cuando te vas."],
     ["escritorio", "👆", "Reacciona al tocarla", "Cabeza, mejillas, cosquillas… reacciona distinto según dónde la toques."],
     ["escritorio", "✨", "Estela mágica", "Al arrastrarla deja estrellitas y al soltarla aterriza con un rebote."],
     ["escritorio", "👀", "Reacciona a lo que haces", "Si abres algo de miedo se tapa los ojos; si juegas, se emociona."],
-    ["escritorio", "🏠", "Su cuarto", "Una habitación acogedora que decoras con muebles que ganas con logros."],
     ["escritorio", "🎨", "Temas y fondos vivos", "Elige su color, el estilo de la interfaz y fondos animados."],
     ["escritorio", "🃏", "Tarjeta coleccionable", "Su tarjeta holográfica con tus medallas."],
     ["escritorio", "🏆", "25 logros", "Medallas por rachas, charlas, sesiones de enfoque, partidas y más."],
     ["escritorio", "🪽", "Efectos mágicos", "Alas, aura, halo y órbitas de corazones o estrellas.", "plus"],
     ["musica", "🎵", "Pone tu música", "«Pon…» en Spotify (sin Premium) o YouTube, y controla cualquier reproductor."],
-    ["musica", "🎤", "Modo música", "La letra de lo que suena flota sincronizada sobre su cabeza (13 estilos) y ella la canta."],
+    ["musica", "🎤", "Modo música", "La letra de lo que suena flota sincronizada sobre su cabeza (17 estilos) y ella la canta."],
     ["musica", "💃", "Baila al ritmo", "Escucha el audio de tu PC, saca el ritmo y baila con coreografías propias."],
     ["musica", "🎧", "Comenta tus canciones", "Como una amiga escuchando a tu lado, y recuerda tus gustos musicales."],
     ["musica", "🎚", "Modo DJ", "Pídele música «a lo humano»: «algo tranquilo para estudiar»."],
@@ -1097,7 +1097,7 @@ function responder(txtOrig) {
   if (has("cuesta", "precio", "gratis", "plan", "pagar", "patreon")) return { t: "¡Soy gratis para siempre! 💖 Y si quieres más, hay planes desde US$3 al mes.", emo: "feliz", acc: "asentir", ir: "#planes" };
   if (has("descarg", "instal", "bajar")) return { t: "Pulsa «Descargar gratis» y en dos clics estoy en tu escritorio ⬇✨", emo: "feliz", acc: "saltito" };
   if (has("te quiero", "te amo", "linda", "bonita", "hermosa", "preciosa", "guapa")) return { t: "¡Ay! 😳💗 Me vas a hacer sonrojar…", emo: "timida", acc: "asentir", pop: ["💗", "💕", "😳"] };
-  if (has("quien eres", "como te llamas", "tu nombre", "quien te creo", "quien te hizo")) return { t: "Soy Kira, una compañera anime en 3D creada por Capicat 💜", emo: "feliz", acc: "asentir" };
+  if (has("quien eres", "como te llamas", "tu nombre", "quien te creo", "quien te hizo")) return { t: "Soy Kira, una asistente en 3D creada por Capicat 💜", emo: "feliz", acc: "asentir" };
   if (has("triste", "mal", "cansad", "aburrid", "solo", "sola")) return { t: "Oye… aquí estoy contigo 🫂 ¿Quieres que te cuente un chiste para animarte?", emo: "tranquila", acc: "asentir" };
   if (has("minecraft", "mine")) return { t: "¡Me encanta! Entro a tu mundo, te sigo, pico y construimos juntas ⛏💎", emo: "divertida", acc: "saltito", pop: ["⛏", "💎", "🧱"] };
   if (has("voz", "voces", "hablar")) return { t: "Tengo 3 voces: la instantánea, la expresiva y la de internet 🗣 ¡Elige la que más te guste!", emo: "feliz", acc: "asentir", ir: "#voces" };
@@ -1261,6 +1261,52 @@ window.Kira3D = { decir, accion, emocionar, color() {} };
 if (location.search.includes("depurar")) window.__K = K;
 addEventListener("kira:lista", () => setTimeout(entrada, 300), { once: true });
 iniciar3D();
+</script>
+<!-- ⬇ al descargar: qué tocar ahora mismo -->
+<dialog id="guia" aria-labelledby="guiaT">
+  <form method="dialog"><button class="cerrar" aria-label="Cerrar">✕</button></form>
+  <span class="eti">Se está descargando</span>
+  <h2 id="guiaT">Ábrela y toca esto</h2>
+  <ol>
+    <li><b>Abre KiraSetup.exe</b> desde las descargas de tu navegador.</li>
+    <li>Si sale este aviso azul, toca <b>Más información</b> y luego <b>Ejecutar de todas formas</b>:
+      <div class="aviso" aria-hidden="true"><strong>Windows protegió su PC</strong><span>Es normal en programas nuevos.</span><i class="uno">Más información</i><i class="dos">Ejecutar de todas formas</i></div></li>
+    <li>Pulsa <b>Aceptar e instalar</b>. Ella aparece sola 💜</li>
+  </ol>
+  <p class="nota">¿No empezó? <a href="https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe">Descargar otra vez</a></p>
+</dialog>
+<style>
+#guia{border:0;padding:30px 30px 24px;width:min(480px,calc(100vw - 32px));border-radius:26px;color:var(--fg);background:linear-gradient(180deg,#23163c,#120c22);
+  box-shadow:inset 0 0 0 1px rgba(196,166,255,.28),0 40px 90px -20px rgba(0,0,0,.8);margin:auto}
+#guia::backdrop{background:rgba(8,5,16,.72);backdrop-filter:blur(6px)}
+#guia[open]{animation:guiaE .42s cubic-bezier(.2,.9,.3,1.15)}
+@keyframes guiaE{from{opacity:0;transform:translateY(26px) scale(.96)}}
+#guia h2{font-size:27px;margin:8px 0 16px;line-height:1.15}
+#guia ol{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:15px}
+#guia li{counter-increment:p;position:relative;padding-left:44px;line-height:1.5;color:var(--soft)}
+#guia li b{color:var(--fg)}
+#guia li::before{content:counter(p);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#1b1030;background:linear-gradient(135deg,#ff8fc6,#a78bfa)}
+#guia .aviso{position:relative;margin-top:11px;padding:16px 16px 14px;border-radius:12px;background:#0f5fa8;color:#fff;display:grid;gap:7px;font-size:13px}
+#guia .aviso strong{font-size:16px;font-weight:600}
+#guia .aviso i{font-style:normal;justify-self:start}
+#guia .uno{text-decoration:underline;border-radius:6px;animation:guiaT 3.4s infinite}
+#guia .dos{justify-self:end!important;margin-top:4px;padding:6px 12px;border:1px solid rgba(255,255,255,.7);border-radius:6px;animation:guiaT 3.4s 1.1s infinite}
+@keyframes guiaT{0%,30%,100%{box-shadow:0 0 0 0 rgba(255,143,198,0)}8%{box-shadow:0 0 0 7px rgba(255,143,198,.55)}20%{box-shadow:0 0 0 12px rgba(255,143,198,0)}}
+#guia .cerrar{position:absolute;right:16px;top:16px;width:36px;height:36px;border:0;border-radius:50%;color:var(--soft);background:rgba(255,255,255,.07);cursor:pointer;font-size:14px}
+#guia .cerrar:hover{background:rgba(255,143,198,.3);color:#fff}
+#guia .nota{margin:18px 0 0;font-size:13px;color:var(--dim)}#guia .nota a{color:#ff9bd2}
+@media (prefers-reduced-motion:reduce){#guia[open],#guia i{animation:none!important}}
+</style>
+<script>
+(() => {
+  const g = document.getElementById("guia");
+  if (!g || !g.showModal) return;
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest('a[href$="/KiraSetup.exe"]');
+    if (a && !g.contains(a)) setTimeout(() => { if (!g.open) g.showModal(); }, 350);      // la descarga ya empezó
+    if (e.target === g) g.close();
+  });
+})();
 </script>
 </body>
 </html>
