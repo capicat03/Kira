@@ -13,7 +13,11 @@
 
 Creada por **Capicat** 💜 · **Versión 1.0.4**
 
-**[⬇ Descargar Kira](https://github.com/capicat03/Kira/releases/latest)** · **[💜 Patreon](https://www.patreon.com/cw/CapiCat)** · **[💬 Discord](https://discord.gg/mb53txuUnX)**
+[![Descargar Kira para Windows](https://img.shields.io/badge/%E2%AC%87%20DESCARGAR%20KIRA-Gratis%20para%20Windows-ff4fa3?style=for-the-badge&labelColor=7b5cff)](https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe)
+
+**Un solo archivo (unos 500 MB): ábrelo y listo.** Siempre baja la versión más nueva.
+
+**[🌐 Página web](https://capicat03.github.io/Kira/)** · **[💜 Patreon](https://www.patreon.com/cw/CapiCat)** · **[💬 Discord](https://discord.gg/mb53txuUnX)**
 
 </div>
 
@@ -153,9 +157,21 @@ Creada por **Capicat** 💜 · **Versión 1.0.4**
 
 ## 🚀 Instalación
 
-1. Descarga **`KiraSetup.exe`** desde [Releases](https://github.com/capicat03/Kira/releases/latest).
-2. Ábrelo y sigue el instalador. Si Windows muestra «Windows protegió tu PC», pulsa **Más información › Ejecutar de todas formas**.
-3. La primera vez, un asistente te guía: tu nombre, su voz, su avatar y sus permisos.
+1. **[Toca aquí para descargar Kira](https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe)**. Se baja un solo archivo: **`KiraSetup.exe`** (unos 500 MB).
+2. Ábrelo desde tu carpeta de Descargas y pulsa **Instalar**.
+3. Si Windows muestra «Windows protegió su PC», pulsa **Más información › Ejecutar de todas formas**. Sale porque Kira es un proyecto independiente y gratuito, sin certificado de pago.
+4. La primera vez, un asistente te guía: tu nombre, su voz, su avatar y sus permisos.
+
+**¿Ya la tienes?** No descargues nada: Kira busca sola las versiones nuevas. También puedes ir a *Ajustes › Actualizaciones › Buscar ahora*.
+
+| En la página de versiones verás más archivos | ¿Lo necesito? |
+|---|:-:|
+| `KiraSetup.exe` | ✅ **Sí, solo este** |
+| `kira_actualizacion.zip` | ❌ Lo usa Kira por dentro para actualizarse |
+| Los que terminan en `.sig` | ❌ Son firmas de seguridad |
+| `Source code` | ❌ Es el código, para programadores |
+
+¿Te trabaste? Pregunta en el [Discord](https://discord.gg/mb53txuUnX) y te ayudamos.
 
 > 🎙 La **Voz 2** se descarga sola la primera vez que la eliges (unos 160 MB) y se procesa en tu PC: según tu equipo, puede tardar un poco en hablar.
 
