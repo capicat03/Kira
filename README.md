@@ -222,4 +222,4 @@ PyQt5 · three.js + three-vrm · Piper · Applio/RVC · edge-tts · faster-whisp
 - **Componentes de software libre:** Kira usa librerías con licencia GPL (PyQt5 y Piper). Por esa razón, el código del programa se distribuye bajo la licencia [GPL-3.0](LICENSE). Esa licencia no concede ningún derecho sobre el nombre, la imagen, las voces ni el resto del contenido.
 - Créditos y licencias de terceros: [TERCEROS.md](TERCEROS.md).
 
-Hecha con 💜 por **Capicat**.
+Hecha por **Capicat**.
