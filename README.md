@@ -11,7 +11,7 @@
 ![Licencia](https://img.shields.io/badge/C%C3%B3digo-GPL--3.0-3ddc97?style=for-the-badge)
 ![Código abierto](https://img.shields.io/badge/100%25-c%C3%B3digo%20abierto-00c2ff?style=for-the-badge)
 
-Creada por **Capicat** 💜 · **Versión 1.0.4**
+Creada por **Capicat** 💜 · **Versión 1.0.5**
 
 [![Descargar Kira para Windows](https://img.shields.io/badge/%E2%AC%87%20DESCARGAR%20KIRA-Gratis%20para%20Windows-ff4fa3?style=for-the-badge&labelColor=7b5cff)](https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe)
 
