@@ -1,8 +1,8 @@
 # Política de privacidad de Kira
 
-*Última actualización: 2 de diciembre de 2026*
+*Última actualización: 23 de diciembre de 2026*
 
-**Lo más importante:** Kira vive en **tu** PC. Lo que aprende de ti (sus recuerdos, su forma de ser contigo, sus emociones y lo que vive en Minecraft) se guarda **solo en tu PC**. No hay cuentas de Kira (si quieres, puedes entrar con Patreon solo para activar tu plan), ni rastreo, ni analíticas, ni publicidad. Para pensar, Kira usa una inteligencia artificial en la nube: aquí te contamos qué sale de tu PC, a dónde va y qué no se guarda.
+**Lo más importante:** Kira vive en **tu** PC. Lo que aprende de ti (sus recuerdos, su forma de ser contigo, sus emociones y lo que vive en Minecraft) se guarda **solo en tu PC**. No hay cuentas de Kira (si quieres, puedes entrar con Patreon solo para activar tu plan), ni rastreo de lo que haces, ni publicidad (solo cuentas anónimas de uso y errores: ver la sección 2 bis). Para pensar, Kira usa una inteligencia artificial en la nube: aquí te contamos qué sale de tu PC, a dónde va y qué no se guarda.
 
 ## 1. Lo que se guarda solo en tu PC
 Dentro de la carpeta de Kira (`%LOCALAPPDATA%\Programs\Kira`) se guardan:
@@ -12,22 +12,27 @@ Dentro de la carpeta de Kira (`%LOCALAPPDATA%\Programs\Kira`) se guardan:
 - **Lo que aprende en Minecraft** (`data/minecraft_*.json`): sus habilidades, dónde vio minerales, cómo se abren las puertas de tus casas y las lecciones de sus partidas.
 - **Tus claves, tu código** «KIRA-…» **y tu sesión de Patreon** (cifrada), si los usas.
 - **Cachés**: letras de canciones, miniaturas, voces y modelos descargados.
-- **Registros de errores** (`cache/error.log`): solo se los mandas a Capicat si tú quieres, para que te ayude.
+- **Registros de errores** (`cache/error.log`): se quedan en tu PC. Ver abajo «Informes de errores» para lo que sí se envía (anónimo y lo puedes apagar).
 
 **Tú decides qué se queda:** en Ajustes › Memoria puedes ver y borrar sus recuerdos uno a uno, **«Borrar toda la memoria»** o **«Borrar su mente»** (lo que aprendió viviendo contigo, sus emociones y lo de Minecraft). Al desinstalar, Kira te pregunta si quieres conservar sus datos; si dices que no, se borra todo.
 
 ## 2. Su cerebro en la nube
 Para hablar, pensar y decidir, Kira manda a una IA en la nube **lo necesario para responder**: tus mensajes, el contexto de la charla (tu nombre, los recuerdos que vienen al caso, cómo se siente, lo que suena…) y, cuando ella actúa por su cuenta, lo que quiere decir o reflexionar.
 
-- **Versión normal (Kira Nube).** Los mensajes pasan por **Kira Nube**, un servidor de Capicat en **Cloudflare**, que los reenvía a **Groq**, **Cerebras** o **Google Gemini** para obtener la respuesta. Kira Nube **no guarda tus mensajes**. Solo guarda **contadores diarios** para los límites de tu plan, asociados a:
+- **Versión normal (Kira Nube).** Los mensajes pasan por **Kira Nube**, un servidor de Capicat en **Cloudflare**, que se los pasa a **Groq**, a la IA del propio **Cloudflare** (Workers AI) o a **Google Gemini** para obtener la respuesta. Kira Nube **no guarda tus mensajes**. Solo guarda **contadores diarios** para los límites de tu plan, asociados a:
   - un **identificador al azar** de tu instalación (no lleva tu nombre ni tus datos);
   - una **huella irreversible de tu IP** (se usa para limitar el abuso del plan gratis; la IP en sí no se guarda).
 
   Lo que Kira hace **por su cuenta** (comentar la música, hablarte cuando se aburre, reflexionar) tiene su propio límite y **no gasta tus mensajes**.
 - **Con tu propia clave (Groq o Gemini).** Los mensajes van **directo** de tu PC a ese servicio; no pasan por Capicat.
-- **Lo que dicen esos servicios:** Groq indica que no usa los datos de su API para entrenar. En el plan gratuito de Google Gemini, Google **puede** usar las conversaciones para mejorar sus modelos. Cloudflare puede guardar registros técnicos básicos de las conexiones, como cualquier servicio web.
+- **Lo que dicen esos servicios:** Groq y Cloudflare indican que no usan estos datos para entrenar. En el plan gratuito de Google Gemini, Google **puede** usar las conversaciones para mejorar sus modelos. Cloudflare puede guardar registros técnicos básicos de las conexiones, como cualquier servicio web.
 
 **No mandes a Kira datos muy sensibles** (contraseñas, números de tarjeta, documentos de identidad): como cualquier IA en la nube, lo que le escribes sale de tu PC para poder responderte.
+
+## 2 bis. Informes de errores y estadísticas anónimas
+- **Informes de errores (automáticos).** Si algo falla, Kira envía a Kira Nube un informe **anónimo** para que Capicat lo arregle: el tipo de error y su mensaje (sin rutas de tu PC, correos, enlaces ni números largos), en qué archivo y línea de Kira pasó, y la versión de Kira, de Windows y de Python. **Nunca** tus chats, tu nombre, tus archivos, tu pantalla ni tu IP. Se apaga en **Ajustes › Sistema › Enviar informes de errores**.
+- **«Reportar un problema»** (Ajustes › Sistema): envía lo que tú escribas; antes de mandarlo puedes ver exactamente qué se envía.
+- **Estadísticas de uso anónimas.** Para saber cuántas personas usan Kira, Kira Nube guarda por cada instalación una **huella irreversible** de su identificador al azar, el primer y el último día que se usó, la versión y el plan, y contadores diarios (cuántos mensajes hubo en total). No guarda mensajes, nombres ni IPs.
 
 ## 3. Otras funciones que usan internet (solo si las usas)
 
@@ -38,7 +43,7 @@ Para hablar, pensar y decidir, Kira manda a una IA en la nube **lo necesario par
 | **Curiosidad** | El nombre de tu artista o juego favorito, para buscar novedades | **DuckDuckGo** (como una búsqueda normal), como mucho dos veces al día |
 | **Búsqueda de recuerdos por significado** (solo con tu clave de Gemini) | El texto de tus recuerdos, para compararlos | **Google Gemini**. Sin esa clave, Kira busca por palabras dentro de tu PC. |
 | **Minecraft** | Lo que pasa en la partida y lo que le dices en el juego | El servidor de Minecraft al que la conectes y la IA en la nube |
-| **Micrófono** («Oye Kira») | **Nada**: tu voz se convierte en texto **dentro de tu PC**. Ese texto sigue el camino del cerebro. | — |
+| **Micrófono** («Oye Kira») | Con **Oído preciso** (activado de serie): solo el audio de las frases que le diriges a Kira (dices su nombre, pulsas 🎤 o están conversando) se envía para pasarlo a texto y no se guarda. Lo que hablas sin nombrarla se procesa **dentro de tu PC** y nunca sale. Si lo apagas (Configuración › Micrófono), todo se queda en tu PC. | **Kira Nube** (Cloudflare) → **Groq** o **Cloudflare** (Whisper) |
 | **Voz de Kira** (rápida o HD) | Nada: se genera en tu PC | — |
 | **Voces de Microsoft** (opcional) | El texto que dice Kira | Microsoft (servicio de voz de Edge) |
 | **Modo música / letras** | El título, el artista y la duración de la canción | **LRCLIB** (letras) y la tienda de **Apple** (información de la canción) |
