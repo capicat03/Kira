@@ -148,7 +148,7 @@ section{position:relative;padding:110px 0}
 .sug button{flex:none;font:700 12px var(--body);color:var(--soft);background:rgba(255,255,255,.05);border:0;border-radius:999px;padding:7px 12px;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:all .2s}
 .sug button:hover{color:#fff;background:rgba(var(--a1rgb),.2);transform:translateY(-2px)}
 @media (max-width:600px){.globo{right:auto;left:4%;top:0;max-width:70%}}
-@media (max-width:900px){.heroe{grid-template-columns:1fr;padding-top:96px;text-align:center}.lead{margin-inline:auto}.acciones,.mini-stats{justify-content:center}.escena{height:640px;min-height:0}}
+@media (max-width:900px){.heroe{grid-template-columns:1fr;padding-top:96px;text-align:center}.lead{margin-inline:auto}.acciones,.mini-stats{justify-content:center}.escena{height:640px;min-height:0}.barra.solida{backdrop-filter:none;-webkit-backdrop-filter:none}.chat{backdrop-filter:none;-webkit-backdrop-filter:none}}
 
 /* ---------- cinta ---------- */
 .cinta{overflow:hidden;padding:18px 0;transform:rotate(-1.5deg);margin:10px -10px;background:linear-gradient(90deg,rgba(var(--a1rgb),.18),rgba(var(--a2rgb),.18));box-shadow:0 0 0 1px var(--line)}
@@ -213,7 +213,7 @@ section{position:relative;padding:110px 0}
 .filtros button small{margin-left:6px;opacity:.7;font-weight:800}
 .catalogo{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .fn{position:relative;padding:20px;border-radius:20px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;
-  transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s;animation:fn-entra .55s cubic-bezier(.2,1.2,.4,1) both;animation-delay:var(--d,0ms)}
+  transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s;animation:fn-entra .55s cubic-bezier(.2,1.2,.4,1) backwards;animation-delay:var(--d,0ms)}
 .fn:hover{transform:translateY(-5px) rotate(-.4deg);box-shadow:inset 0 0 0 1px rgba(var(--a1rgb),.5),0 18px 44px -20px rgba(var(--a1rgb),.7)}
 .fn .e{font-size:28px;display:inline-block;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
 .fn:hover .e{transform:scale(1.25) rotate(-12deg)}
@@ -358,7 +358,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .toast.ver{transform:translate(-50%,0)}
 
 :focus-visible{outline:2px solid var(--a3);outline-offset:3px;border-radius:10px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rev,.fade-up,.heroe h1 .linea>span{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rev,.fade-up,.heroe h1 .linea>span,.burbujas span,.bloques i{opacity:1;transform:none}}
 
 /* ---------- guía de descarga (dialog) ---------- */
 #guia{border:0;padding:30px 30px 24px;width:min(480px,calc(100vw - 32px));border-radius:26px;color:var(--fg);background:linear-gradient(180deg,#23163c,#120c22);

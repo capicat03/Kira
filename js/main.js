@@ -34,6 +34,7 @@ setTimeout(() => Carga.terminar(), 15000);   // por si la red va lentísima: la 
   let W, H, est = [], fugaces = [], mx = 0, my = 0, colorA = "255,111,181";
   let pausado = false;
   let estrellasActivas = !QUIETO;
+  let ultimoFrame = 0;
   const tam = () => {
     const d = Math.min(devicePixelRatio || 1, 2);
     W = cv.width = innerWidth * d; H = cv.height = innerHeight * d;
@@ -71,8 +72,14 @@ setTimeout(() => Carga.terminar(), 15000);   // por si la red va lentísima: la 
       cx.beginPath(); cx.moveTo(f.x, f.y); cx.lineTo(f.x - f.vx * 12, f.y - f.vy * 12); cx.stroke();
       f.x += f.vx; f.y += f.vy; f.vida -= .02;
     }
-    if (!QUIETO && !pausado) { requestAnimationFrame(dibujar); }
-    else { estrellasActivas = false; }
+    if (!QUIETO && !pausado) {
+      if (t - ultimoFrame >= 33) {   // ~30fps en lugar de 60fps
+        ultimoFrame = t;
+        requestAnimationFrame(dibujar);
+      } else {
+        requestAnimationFrame(dibujar);
+      }
+    } else { estrellasActivas = false; }
   };
   if (!QUIETO) requestAnimationFrame(dibujar);
 })();
@@ -80,16 +87,19 @@ setTimeout(() => Carga.terminar(), 15000);   // por si la red va lentísima: la 
 /* ===================== 🪄 estela del mouse ===================== */
 if (!TACTIL && !QUIETO) {
   let ult = 0;
+  let chispas = 0;
   addEventListener("mousemove", (e) => {
     const ahora = performance.now();
-    if (ahora - ult < 28) return;
+    if (ahora - ult < 45) return;
+    if (chispas >= 12) return;
     ult = ahora;
+    chispas++;
     const c = document.createElement("i");
     c.className = "chispa-cursor";
     c.style.left = e.clientX + "px"; c.style.top = e.clientY + "px";
     c.style.setProperty("--dx", azar(-18, 18) + "px"); c.style.setProperty("--dy", azar(6, 26) + "px");
     document.body.appendChild(c);
-    setTimeout(() => c.remove(), 800);
+    setTimeout(() => { c.remove(); chispas--; }, 800);
   });
 }
 
@@ -395,13 +405,13 @@ const Fundadores = {
       const r = await fetch(SERVIDOR_FUNDADORES + "/patreon/cupos", { cache: "no-store" });
       const d = await r.json();
       const q = +d.quedan, t = +d.total;
-      if (isNaN(q) || isNaN(t)) {
+      if (d.quedan == null || isNaN(q) || isNaN(t)) {
         $("#numCupos").textContent = "--";
         $("#estadoVivo").textContent = "No pude conectar con el contador: vuelve a intentarlo en un momento.";
         $("#puntoVivo").style.background = "#888";
         return;
       }
-      if (q !== this.quedan) { this.quedan = Math.max(0, q); this.total = Math.max(1, t); this.pintar(this.quedan, this.total); }
+      if (q !== this.quedan || Math.max(1, t) !== this.total) { this.quedan = Math.max(0, q); this.total = Math.max(1, t); this.pintar(this.quedan, this.total); }
       $("#puntoVivo").style.background = "";
     } catch (_) {
       if (this.quedan === null) $("#estadoVivo").textContent = "No pude conectar con el contador: vuelve a intentarlo en un momento.";

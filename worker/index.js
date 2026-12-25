@@ -147,13 +147,12 @@ export default {
       }
 
       return corsJson(request, { texto });
-    } catch {
+    } catch (e) {
       clearTimeout(temporizador);
-      return corsJson(
-        request,
-        { error: "nvidia no respondió a tiempo" },
-        504
-      );
+      if (e.name === "AbortError") {
+        return corsJson(request, { error: "tiempo de espera agotado" }, 504);
+      }
+      return corsJson(request, { error: "error hablando con nvidia" }, 503);
     }
   }
 };

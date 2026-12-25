@@ -258,7 +258,7 @@ async function iniciar3D() {
     cam.updateProjectionMatrix();
   };
   enfocar(); addEventListener("resize", enfocar);
-  addEventListener("mousemove", (e) => { K.mx = e.clientX / innerWidth * 2 - 1; K.my = e.clientY / innerHeight * 2 - 1; });
+  addEventListener("mousemove", (e) => { K.mx = e.clientX / innerWidth * 2 - 1; K.my = e.clientY / innerHeight * 2 - 1; }, { passive: true });
 
   const reloj = new THREE.Clock(), em = vrm.expressionManager, v = new THREE.Vector3();
   const EXP = ["happy", "relaxed", "surprised", "sad", "angry"];
@@ -337,8 +337,7 @@ async function iniciar3D() {
     if (escenaVisible) arrancarBucle();
   }).observe(escena);
   document.addEventListener("visibilitychange", () => {
-    escenaVisible = !document.hidden;
-    if (escenaVisible) arrancarBucle();
+    if (!document.hidden && escenaVisible) arrancarBucle();
   });
   arrancarBucle();
   Carga.terminar();
