@@ -61,7 +61,14 @@ let juegoPPT = false;
 function jugarPPT(txt) {
   const opc = [["piedra", "✊"], ["papel", "✋"], ["tijera", "✌"]];
   const yo = opc.findIndex(([n]) => txt.includes(n));
-  if (yo < 0) { juegoPPT = true; return { t: "¡Va! Escribe piedra, papel o tijera ✊✋✌", emo: "divertida", acc: "saltito" }; }
+  if (yo < 0) {
+    if (txt.includes("salir") || txt.includes("cancelar") || txt.includes("basta")) {
+      juegoPPT = false;
+      return { t: "Ok, dejamos el juego 😊", emo: "tranquila", acc: "asentir" };
+    }
+    juegoPPT = false;
+    return { t: "Ok, dejamos el juego 😊 ¿En qué más te ayudo?", emo: "tranquila", acc: "asentir" };
+  }
   juegoPPT = false;
   const ella = Math.floor(Math.random() * 3), res = (yo - ella + 3) % 3;
   const base = `Yo saqué ${opc[ella][1]} ${opc[ella][0]}. `;
@@ -105,20 +112,20 @@ function esRespuestaGenerica(t) {
 
 function detectarEmocionYAccion(texto) {
   const t = texto.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  const has = (...p) => p.some((x) => t.includes(x));
-  if (has("baila", "música", "canción", "ritmo", "bailar"))
+  const tiene = (...p) => p.some((x) => new RegExp(`\\b${x}\\b`).test(t));
+  if (tiene("baila", "musica", "cancion", "ritmo", "bailar"))
     return { emo: "divertida", acc: "bailar", pop: ["🎵", "✨"] };
-  if (has("chiste", "gracioso", "ríe", "jaja", "jeje"))
+  if (tiene("chiste", "gracioso", "rie", "jaja", "jeje"))
     return { emo: "divertida", acc: "saltito", pop: ["😂"] };
-  if (has("triste", "mal", "cansad", "aburrid"))
+  if (tiene("triste", "mal", "cansad", "aburrid"))
     return { emo: "tranquila", acc: "asentir" };
-  if (has("feliz", "contento", "genial", "increíble", "maravilloso"))
+  if (tiene("feliz", "contento", "genial", "increible", "maravilloso"))
     return { emo: "feliz", acc: "saludar", pop: ["✨"] };
-  if (has("minecraft", "mine"))
+  if (tiene("minecraft", "mine"))
     return { emo: "divertida", acc: "saltito", pop: ["⛏"] };
-  if (has("adios", "chao", "bye", "nos vemos"))
+  if (tiene("adios", "chao", "bye", "nos vemos"))
     return { emo: "feliz", acc: "saludar" };
-  if (has("amor", "te quiero", "linda", "hermosa", "preciosa", "guapa"))
+  if (tiene("amor", "te quiero", "linda", "hermosa", "preciosa", "guapa"))
     return { emo: "timida", acc: "asentir", pop: ["💗"] };
   return { emo: "feliz", acc: null };
 }
