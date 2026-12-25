@@ -2,9 +2,8 @@
 
 const QUIETO = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TACTIL = matchMedia("(hover: none)").matches;
-const SERVIDOR_CHAT = "https://kira-chat.danny-mg302.workers.dev/chat";
-const SERVIDOR_FUNDADORES = "https://kira-discord.capicat03.workers.dev";
-window.SERVIDOR = SERVIDOR_CHAT;
+const SERVIDOR = "https://kira-discord.capicat03.workers.dev";
+window.SERVIDOR = SERVIDOR;
 
 /* ===================== 🌙 carga ===================== */
 const Carga = {
@@ -402,16 +401,10 @@ const Fundadores = {
   },
   async pedir() {
     try {
-      const r = await fetch(SERVIDOR_FUNDADORES + "/patreon/cupos", { cache: "no-store" });
+      const r = await fetch(SERVIDOR + "/patreon/cupos", { cache: "no-store" });
       const d = await r.json();
-      const q = +d.quedan, t = +d.total;
-      if (d.quedan == null || isNaN(q) || isNaN(t)) {
-        $("#numCupos").textContent = "--";
-        $("#estadoVivo").textContent = "No pude conectar con el contador: vuelve a intentarlo en un momento.";
-        $("#puntoVivo").style.background = "#888";
-        return;
-      }
-      if (q !== this.quedan || Math.max(1, t) !== this.total) { this.quedan = Math.max(0, q); this.total = Math.max(1, t); this.pintar(this.quedan, this.total); }
+      const q = Math.max(0, +d.quedan), t = Math.max(1, +d.total || 50);
+      if (q !== this.quedan) { this.quedan = q; this.total = t; this.visto && this.pintar(q, t); }
       $("#puntoVivo").style.background = "";
     } catch (_) {
       if (this.quedan === null) $("#estadoVivo").textContent = "No pude conectar con el contador: vuelve a intentarlo en un momento.";

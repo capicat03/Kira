@@ -6,7 +6,6 @@ const QUIETO = window.QUIETO;
 const escena = $("#escena"), lienzo = $("#lienzo"), globo = $("#globo"), globoTxt = $("#globoTxt");
 let escenaVisible = true;
 let corriendo = false;
-let historial = [];
 const Carga = window.Carga ?? { set() {}, terminar() {} };
 const K = { vrm: null, t: 0, accion: null, emo: {}, emoHasta: 0, hablando: false, mx: 0, my: 0, cuello: { x: 0, y: 0 }, parpadeo: 0, proxParpadeo: 2, cabezaY: null };
 
@@ -102,93 +101,17 @@ function responder(txtOrig) {
     { t: "Jeje, en la web tengo respuestas limitadas 🙈 ¡Descárgame y charlamos sin límites!", emo: "divertida", acc: "asentir" },
   ]);
 }
-function esRespuestaGenerica(t) {
-  return (
-    t.startsWith("Mmm…") ||
-    t.startsWith("¡Qué interesante!") ||
-    t.startsWith("Jeje, en la web")
-  );
-}
-
-function detectarEmocionYAccion(texto) {
-  const t = texto.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  const tiene = (...p) => p.some((x) => new RegExp(`\\b${x}\\b`).test(t));
-  if (tiene("baila", "musica", "cancion", "ritmo", "bailar"))
-    return { emo: "divertida", acc: "bailar", pop: ["🎵", "✨"] };
-  if (tiene("chiste", "gracioso", "rie", "jaja", "jeje"))
-    return { emo: "divertida", acc: "saltito", pop: ["😂"] };
-  if (tiene("triste", "mal", "cansad", "aburrid"))
-    return { emo: "tranquila", acc: "asentir" };
-  if (tiene("feliz", "contento", "genial", "increible", "maravilloso"))
-    return { emo: "feliz", acc: "saludar", pop: ["✨"] };
-  if (tiene("minecraft", "mine"))
-    return { emo: "divertida", acc: "saltito", pop: ["⛏"] };
-  if (tiene("adios", "chao", "bye", "nos vemos"))
-    return { emo: "feliz", acc: "saludar" };
-  if (tiene("amor", "te quiero", "linda", "hermosa", "preciosa", "guapa"))
-    return { emo: "timida", acc: "asentir", pop: ["💗"] };
-  return { emo: "feliz", acc: null };
-}
-
-function usarRespuesta(r) {
-  emocionar("tranquila", 0.8);
-  globo.classList.add("ver");
-  globoTxt.textContent = "…";
+function conversar(txt) {
+  if (!txt.trim()) return;
+  const r = responder(txt);
+  emocionar("tranquila", .8);
+  globo.classList.add("ver"); globoTxt.textContent = "…";
   setTimeout(() => {
     decir(r.t, r.emo);
     if (r.acc) accion(r.acc);
-    if (r.pop) {
-      const b = escena.getBoundingClientRect();
-      pops(b.width / 2, b.height * 0.3, r.pop, 6);
-    }
-    if (r.ir)
-      setTimeout(
-        () => document.querySelector(r.ir).scrollIntoView({ behavior: "smooth" }),
-        2600
-      );
+    if (r.pop) { const b = escena.getBoundingClientRect(); pops(b.width / 2, b.height * .3, r.pop, 6); }
+    if (r.ir) setTimeout(() => document.querySelector(r.ir).scrollIntoView({ behavior: "smooth" }), 2600);
   }, 450);
-}
-
-async function conversar(txt) {
-  if (!txt.trim()) return;
-
-  const r = responder(txt);
-
-  // Si es comando local reconocido, responder local inmediatamente
-  if (!esRespuestaGenerica(r.t)) {
-    usarRespuesta(r);
-    return;
-  }
-
-  // No es comando local: preguntar al Worker
-  globo.classList.add("ver");
-  globoTxt.textContent = "…";
-
-  try {
-    const resp = await fetch(window.SERVIDOR, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mensaje: txt, historial })
-    });
-    if (!resp.ok) throw new Error("worker falló");
-    const data = await resp.json();
-    const texto = data.texto || "…";
-
-    historial.push({ role: "user", content: txt });
-    historial.push({ role: "assistant", content: texto });
-    historial = historial.slice(-6);
-
-    const det = detectarEmocionYAccion(texto);
-    decir(texto, det.emo);
-    if (det.acc) accion(det.acc);
-    if (det.pop) {
-      const b = escena.getBoundingClientRect();
-      pops(b.width / 2, b.height * 0.3, det.pop, 6);
-    }
-  } catch {
-    // Fallback: la página nunca se queda muda
-    usarRespuesta(r);
-  }
 }
 $("#chatForm").addEventListener("submit", (e) => { e.preventDefault(); const i = $("#chatIn"); conversar(i.value); i.value = ""; });
 document.querySelectorAll("#sug button").forEach((b) => b.addEventListener("click", () => conversar(b.textContent.replace(/^[^\wáéíóú¿¡]+/i, ""))));
