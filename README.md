@@ -111,7 +111,7 @@ chmod +x Kira-x86_64.AppImage && APPIMAGE_EXTRACT_AND_RUN=1 ./Kira-x86_64.AppIma
 | ⚡ | **Voz 1 al instante** | Su voz propia: responde en el acto y funciona sin internet. |
 | 💜 | **Voz 2 expresiva** | Más natural y con sentimiento: risas, «mmm» y suspiros. Se procesa en tu PC. |
 | 🌐 | **Voz 3 con internet** | Clara, dulce y natural. |
-| ✨ | **Voz 4 y Voz 5** | Las más expresivas: la 4 con acento ruso, la 5 dulce y traviesa. Se crean en tu PC, sin internet. |
+| ✨ | **Voz 4 y Voz 5** | Las más expresivas. La Voz 4 tiene acento ruso. Se crean en tu PC, sin internet. |
 | 👄 | **Boca sincronizada** | Su boca se mueve con cada sílaba que dice. |
 | 🎶 | **Habla como persona** | Pone entonación y emoción, no suena como un GPS. |
 | 👂 | **Te escucha** | Di «Oye Kira…» y te atiende. Entiende clarito aunque hables bajito o haya ruido, y no se inventa frases; lo que hablas sin nombrarla se queda en tu PC. |

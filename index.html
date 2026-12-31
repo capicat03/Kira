@@ -486,7 +486,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
     <div class="voz rev" style="--c:#a78bfa" data-v="1"><span class="num">VOZ 2 · EXPRESIVA</span><h3>💜 Con emoción</h3><p>Más natural y con sentimiento. Se procesa en tu PC (se descarga aparte).</p><canvas></canvas><div class="chips"><span>Expresiva</span><span>Usa tu PC</span><span>≈2 GB</span></div></div>
     <div class="voz rev" style="--c:#7fe3ff" data-v="2"><span class="num">VOZ 3 · INTERNET</span><h3>🌐 Con internet</h3><p>Una voz clara, dulce y natural desde la nube.</p><canvas></canvas><div class="chips"><span>Dulce</span><span>Nube</span><span>Clara</span></div></div>
     <div class="voz rev" style="--c:#ff8f6b" data-v="3"><span class="num">VOZ 4 · NUEVA</span><h3>❄️ Con acento ruso</h3><p>De las más expresivas. Se crea en tu PC, sin internet (se descarga aparte).</p><canvas></canvas><div class="chips"><span>Expresiva</span><span>Sin internet</span><span>1,1 GB</span></div></div>
-    <div class="voz rev" style="--c:#ffd166" data-v="4"><span class="num">VOZ 5 · NUEVA</span><h3>🍬 Dulce y traviesa</h3><p>Tan expresiva como la 4, y viene en la misma descarga.</p><canvas></canvas><div class="chips"><span>Expresiva</span><span>Sin internet</span><span>Más RAM</span></div></div>
+    <div class="voz rev" style="--c:#ffd166" data-v="4"><span class="num">VOZ 5 · NUEVA</span><h3>✨ Voz 5</h3><p>Tan expresiva como la 4, y viene en la misma descarga.</p><canvas></canvas><div class="chips"><span>Expresiva</span><span>Sin internet</span><span>Más RAM</span></div></div>
   </div>
 </div></section>
 
@@ -801,7 +801,7 @@ if (!TACTIL) $$(".f").forEach((f) => {
     ["voz", "⚡", "Voz 1 al instante", "Su voz propia: responde en el acto y funciona sin internet."],
     ["voz", "💜", "Voz 2 expresiva", "Más natural y con sentimiento: risas, «mmm» y suspiros. Se procesa en tu PC."],
     ["voz", "🌐", "Voz 3 con internet", "Clara, dulce y natural."],
-    ["voz", "✨", "Voz 4 y Voz 5", "Las más expresivas: una con acento ruso y otra dulce y traviesa. Se crean en tu PC, sin internet."],
+    ["voz", "✨", "Voz 4 y Voz 5", "Las más expresivas. La Voz 4 tiene acento ruso. Se crean en tu PC, sin internet."],
     ["voz", "👄", "Boca sincronizada", "Su boca se mueve con cada sílaba que dice."],
     ["voz", "🎶", "Habla como persona", "Pone entonación y emoción, no suena como un GPS."],
     ["voz", "👂", "Te escucha", "Di «Oye Kira…» y te entiende clarito con su Oído preciso. Lo que hablas sin nombrarla se queda en tu PC."],
@@ -881,7 +881,7 @@ if (!TACTIL) $$(".f").forEach((f) => {
   let sel = 0;
   tarjetas.forEach((t, i) => t.addEventListener("click", () => {
     sel = i; tarjetas.forEach((x) => x.classList.toggle("sel", x === t));
-    window.Kira3D && Kira3D.decir(["¡Esta es mi Voz 1 nueva! Más natural y sin internet ⚡", "Con esta voz puedo poner más sentimiento 💜", "Con internet sueno clara y dulce 🌐", "Esta es mi Voz 4: con acento ruso ❄️", "Y mi Voz 5 es dulce y traviesa 🍬"][i], "feliz");
+    window.Kira3D && Kira3D.decir(["¡Esta es mi Voz 1 nueva! Más natural y sin internet ⚡", "Con esta voz puedo poner más sentimiento 💜", "Con internet sueno clara y dulce 🌐", "Esta es mi Voz 4: con acento ruso ❄️", "Y esta es mi Voz 5 ✨"][i], "feliz");
   }));
   const dibujar = (t) => {
     tarjetas.forEach((tar, i) => {
