@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="img/perfil.jpg" width="160" alt="Kira">
+<img src="assets/kira_logo.png" width="160" alt="Kira">
 
 # ✨ Kira — tu asistente 3D de escritorio
 
-**Una asistente que vive en tu escritorio de Windows: habla, te escucha, baila con tu música, hace tus trabajos del colegio y maneja tu PC… siempre pidiéndote permiso.**
+**Una asistente que vive en tu escritorio de Windows o Linux: habla, te escucha, baila con tu música, hace tus trabajos del colegio y maneja tu PC… siempre pidiéndote permiso.**
 
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-7b5cff?style=for-the-badge&logo=windows&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-ff6fb5?style=for-the-badge&logo=python&logoColor=white)
 ![Derechos](https://img.shields.io/badge/%C2%A9%202026-Capicat-3ddc97?style=for-the-badge)
 
-Creada por **Capicat** 💜 · **Versión 1.0.5**
+Creada por **Capicat** 💜 · **Versión 1.0.6**
 
 [![Descargar Kira para Windows](https://img.shields.io/badge/%E2%AC%87%20DESCARGAR%20KIRA-Gratis%20para%20Windows-ff4fa3?style=for-the-badge&labelColor=7b5cff)](https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe)
 
-**Un solo archivo (unos 440 MB): ábrelo y listo.** Siempre baja la versión más nueva.
+**Un solo archivo (unos 460 MB): ábrelo y listo.** Siempre baja la versión más nueva.
 
 **[🌐 Página web](https://capicat03.github.io/Kira/)** · **[💜 Patreon](https://www.patreon.com/cw/CapiCat)** · **[💬 Discord](https://discord.gg/mb53txuUnX)**
 
@@ -41,18 +41,44 @@ Creada por **Capicat** 💜 · **Versión 1.0.5**
 
 ---
 
-## 🆕 Novedades de la 1.0.5
+## 🐧 Instalar en Linux
+
+[![Descargar Kira para Linux](https://img.shields.io/badge/%E2%AC%87%20DESCARGAR%20KIRA-Gratis%20para%20Linux-ff4fa3?style=for-the-badge&labelColor=7b5cff)](https://github.com/capicat03/Kira/releases/download/v1.0.6-linux/Kira-x86_64.AppImage)
+
+1. Descarga **Kira-x86_64.AppImage**.
+2. Clic derecho sobre el archivo › **Propiedades** › permite **ejecutarlo como programa** (cada escritorio lo escribe un poco distinto).
+3. Ábrelo con doble clic, pulsa **Aceptar e instalar** y escribe tu nombre. Kira aparece sola. 💜
+
+No pide contraseña de administrador y no hay que instalar nada más. Cuando termina puedes borrar el archivo descargado: Kira queda en tu menú de aplicaciones y se actualiza sola.
+
+**¿No pasa nada al abrirlo?** Abre una terminal en la carpeta donde lo descargaste y escribe:
+```
+chmod +x Kira-x86_64.AppImage && APPIMAGE_EXTRACT_AND_RUN=1 ./Kira-x86_64.AppImage
+```
+**Para quitarla:** clic derecho en Kira, en el menú de aplicaciones › **Desinstalar Kira**. Te pregunta si quieres conservar tus datos.
+
+**Sirve en:** Linux Mint 20, Ubuntu 20.04, Debian 11, Fedora, Arch, openSUSE o parecidos, o más nuevos, de 64 bits (no en ARM). Ocupa 1,6 GB.
+
+- **Wayland:** Kira funciona, pero Wayland no deja que un programa mire la pantalla ni las otras ventanas. Para que comente lo que haces, elige «Xorg» o «X11» al iniciar sesión.
+- **FPS de los juegos:** instala **MangoHud** (gratis) y Kira los lee de ahí.
+- **Fondo transparente:** necesita que tu escritorio tenga activados los efectos (casi todos los traen así). Sin ellos se ve un recuadro negro detrás de Kira.
+- **Sin controlador de tarjeta gráfica** (por ejemplo, en una máquina virtual) funciona, pero más lenta.
+
+---
+
+## 🆕 Novedades de la 1.0.6
 
 | | |
 |:-:|---|
-| ⚡ | **Se instala con un clic** y se actualiza sola al cerrarla. |
-| 🎨 | **Trabajos visuales para el colegio**: mapas conceptuales y mentales, líneas de tiempo, infografías, FODA, folletos… 17 tipos, en Word o PowerPoint. |
-| 📄 | **Word y PowerPoint más bonitos**, con diseños nuevos y fotos que no se repiten. |
-| 🎵 | **17 estilos de letra animados** en el modo música, cuadrados con la canción de verdad. |
-| 🎡 | **Rueda de canciones** para elegir qué sigue. |
-| 🧠 | **Se conoce entera**: pregúntale qué sabe hacer o pídele que cambie sus propios ajustes. |
-| 🗣️ | **Habla más natural**, sin repetir lo mismo ni inventar cosas. |
-| ⛏️ | **Minecraft**: consigue y cocina su comida, te la comparte y respeta tus corrales. |
+| 🐧 | **Kira llega a Linux**, con todo lo que hace en Windows. |
+| 💃 | **Se mueve con naturalidad**, con más gestos y expresiones, en cualquier avatar. |
+| ⚡ | **Voz 1 nueva:** más natural y sin internet. |
+| 🎙️ | **La Voz 2 se instala dentro de Kira**, con una barra que te cuenta cómo va. Al terminar, te saluda con ella. |
+| 👀 | **«¿Qué ves en mi pantalla?»** con tu permiso: te pregunta antes de mirar (sí, siempre o no). |
+| 👂 | **Te oye mejor**: «Hey Kira» responde en más o menos un segundo, y entiende frases dichas bajito. |
+| 🎉 | **Felicita las fiestas de cada país** y te dice qué día es. |
+| 🎵 | **La letra siempre es la de la canción que suena.** |
+| 🔒 | **Pregunta antes de apagar la PC** o cerrar un programa. |
 
 ## 💫 Qué hace Kira · 65 funciones
 
@@ -78,13 +104,14 @@ Creada por **Capicat** 💜 · **Versión 1.0.5**
 </details>
 
 <details>
-<summary><b>🗣️ Voz y oído</b> · 7 funciones</summary>
+<summary><b>🗣️ Voz y oído</b> · 8 funciones</summary>
 
 | | Función | Qué hace |
 |:-:|---|---|
 | ⚡ | **Voz 1 al instante** | Su voz propia: responde en el acto y funciona sin internet. |
 | 💜 | **Voz 2 expresiva** | Más natural y con sentimiento: risas, «mmm» y suspiros. Se procesa en tu PC. |
-| 🌐 | **Voz 3 con internet** | Clara y con 10 estilos para elegir. |
+| 🌐 | **Voz 3 con internet** | Clara, dulce y natural. |
+| ✨ | **Voz 4 y Voz 5** | Las más expresivas: la 4 con acento ruso, la 5 dulce y traviesa. Se crean en tu PC, sin internet. |
 | 👄 | **Boca sincronizada** | Su boca se mueve con cada sílaba que dice. |
 | 🎶 | **Habla como persona** | Pone entonación y emoción, no suena como un GPS. |
 | 👂 | **Te escucha** | Di «Oye Kira…» y te atiende. Entiende clarito aunque hables bajito o haya ruido, y no se inventa frases; lo que hablas sin nombrarla se queda en tu PC. |
@@ -151,7 +178,7 @@ Creada por **Capicat** 💜 · **Versión 1.0.5**
 | ⏱️ | **Vigila y actúa** | «Cuando termine de actualizar Fortnite, apaga la PC». |
 | 🔁 | **Rutinas** | «Kira, modo estudio» y hace varias cosas seguidas. |
 | 🎓 | **Aprende lo que le enseñas** | «Cuando abra Minecraft, pon música épica» y lo recuerda. |
-| 🖥️ | **Ve tu pantalla** | Si se lo pides, mira tu pantalla para ayudarte. |
+| 🖥️ | **Ve tu pantalla** | Pregúntale «¿qué ves en mi pantalla?» y te lo dice. Antes te pide permiso: sí (esta vez), siempre o no. |
 | 🌐 | **Traductora flotante** | Selecciona un texto, pulsa <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> y aparece traducido junto al mouse. |
 | 🔐 | **Permisos** | Como en el celular: tú decides qué puede hacer y siempre te pregunta antes. |
 | 💾 | **Copias de seguridad** | Su memoria y tus ajustes se respaldan solos: nunca se pierden. |
@@ -183,13 +210,15 @@ Creada por **Capicat** 💜 · **Versión 1.0.5**
 | 🎙️ | **Comentarista en vivo** | Mira tu pantalla como si viera tu stream y reacciona. |
 | 🎥 | **Kira en OBS** | Sale en OBS con fondo transparente, sincronizada con la de tu escritorio. |
 | 🎬 | **Estudio de videos** | Graba videos verticales para TikTok, Reels y Shorts. |
-| 💜 | **Estado en Discord** | La canción con su portada, o lo que estás haciendo («💻 Programando», «📺 Viendo YouTube»…), sin mostrar nada privado. |
+| 💜 | **Estado en Discord** | La canción con su portada y su avance, y el juego que juegas. Nada más: viene apagado y lo enciendes tú. |
 
 </details>
 
 ## 🎙 Voces y planes
 
-> 🎙 La **Voz 2** se descarga sola la primera vez que la eliges (unos 160 MB) y se procesa en tu PC: según tu equipo, puede tardar un poco en hablar.
+> 🎙 La **Voz 2** se instala sola la primera vez que la eliges (unos 2 GB, una sola vez) y se procesa en tu PC: según tu equipo, puede tardar un poco en hablar.
+>
+> ✨ La **Voz 4** y la **Voz 5** se descargan juntas la primera vez que eliges una (1,1 GB, una sola vez). Usan unos 2 GB más de RAM y tardan unos segundos en empezar a hablar; en un PC modesto te conviene la Voz 1.
 
 ### 💎 Planes
 Kira es **gratis**. Si quieres más mensajes al día, más avatares o contenido Premium, puedes apoyarla en [Patreon](https://www.patreon.com/cw/CapiCat): **Supporter US$3 · Plus US$6 · Ultra US$12**. Se activa solo en *Ajustes › Tu plan › «Entrar con Patreon»*.
@@ -202,8 +231,10 @@ Kira baila sola con un baile procedural. Para bailes reales, descarga animacione
 
 ## 🔒 Privacidad
 
-- Todo tu historial, memoria, ajustes y claves se guardan **en tu PC**, en `config/`, `data/` y `cache/`.
+- Todo tu historial, memoria y ajustes se guardan **en tu PC**, en `config/`, `data/` y `cache/`.
 - Kira Nube recibe solo lo necesario para responderte y **no guarda tus mensajes**. Más detalles en [PRIVACIDAD.md](PRIVACIDAD.md).
+- **Tu pantalla:** Kira te pide permiso antes de mirarla. Solo si eliges «Siempre» la mira también por su cuenta; la captura va a la nube solo para eso y no se guarda. Se cambia en *Configuración › Permisos* y se apaga en *Configuración › Visión*.
+- **Tu ciudad:** solo se mira si preguntas por el clima o si la escribes tú en *Configuración*.
 - La **Voz 1** funciona **sin internet**.
 - **Micrófono:** con «Oído preciso» (viene activado), solo se envían las frases que le dices a Kira para pasarlas a texto, y no se guardan. Si lo apagas en *Configuración › Micrófono*, todo se queda en tu PC.
 - Al usar Kira aceptas los [Términos de uso](TERMINOS.md).
@@ -222,4 +253,4 @@ PyQt5 · three.js + three-vrm · Piper · Applio/RVC · edge-tts · faster-whisp
 - **Componentes de software libre:** Kira usa librerías con licencia GPL (PyQt5 y Piper). Por esa razón, el código del programa se distribuye bajo la licencia [GPL-3.0](LICENSE). Esa licencia no concede ningún derecho sobre el nombre, la imagen, las voces ni el resto del contenido.
 - Créditos y licencias de terceros: [TERCEROS.md](TERCEROS.md).
 
-Hecha por **Capicat**.
+Hecha con 💜 por **Capicat**.

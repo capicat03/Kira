@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kira · Tu asistente 3D para Windows</title>
-<meta name="description" content="Kira es una asistente en 3D que vive en tu escritorio de Windows: habla con su propia voz, te escucha, juega Minecraft contigo, baila tu música y se acuerda de ti. Gratis.">
-<meta property="og:title" content="Kira · Tu asistente 3D para Windows">
-<meta property="og:description" content="Habla, te escucha, juega contigo y baila tu música. Gratis para Windows 10 y 11.">
+<title>Kira · Tu asistente 3D para Windows y Linux</title>
+<meta name="description" content="Kira es una asistente en 3D que vive en tu escritorio de Windows o Linux: habla con su propia voz, te escucha, juega Minecraft contigo, baila tu música y se acuerda de ti. Gratis.">
+<meta property="og:title" content="Kira · Tu asistente 3D para Windows y Linux">
+<meta property="og:description" content="Habla, te escucha, juega contigo y baila tu música. Gratis para Windows y Linux.">
 <meta property="og:image" content="https://capicat03.github.io/Kira/img/perfil.jpg">
 <meta property="og:url" content="https://capicat03.github.io/Kira/">
 <meta property="og:type" content="website">
@@ -253,7 +253,8 @@ section{position:relative;padding:110px 0}
 .contador-fn{color:var(--dim);font-size:13px;margin-top:16px;text-align:center}
 
 /* ---------- voces ---------- */
-.voces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.voces{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.voces .voz{grid-column:span 2}.voces .voz:nth-child(n+4){grid-column:span 3}
 .voz{position:relative;padding:28px;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
 .voz:hover{transform:translateY(-6px)}
 .voz.sel{box-shadow:inset 0 0 0 2px var(--c),0 24px 60px -24px var(--c)}
@@ -263,7 +264,7 @@ section{position:relative;padding:110px 0}
 .voz canvas{width:100%;height:64px;margin-top:18px;display:block}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
 .chips span{font:700 11px var(--body);padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.07);color:var(--soft)}
-@media (max-width:860px){.voces{grid-template-columns:1fr}}
+@media (max-width:860px){.voces{grid-template-columns:1fr}.voces .voz,.voces .voz:nth-child(n+4){grid-column:auto}}
 
 /* ---------- personaliza ---------- */
 .perso{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -425,7 +426,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
       <a class="btn" href="https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe" data-confeti>⬇ Descargar gratis para Windows</a>
       <a class="btn sec" href="#planes">Ver planes</a>
     </div>
-    <p class="nota fade-up d3">Windows 10 y 11 · Gratis para siempre · Sin tarjeta · Versión 1.0.5 · <a href="https://github.com/capicat03/Kira/releases/latest" target="_blank" rel="noopener" style="color:inherit">Otras descargas</a></p>
+    <p class="nota fade-up d3">Windows 10 y 11 · Gratis para siempre · Sin tarjeta · Versión 1.0.6 · <a href="https://github.com/capicat03/Kira/releases/latest" target="_blank" rel="noopener" style="color:inherit">Otras descargas</a><br>🐧 ¿Usas Linux? <a href="https://github.com/capicat03/Kira/releases/download/v1.0.6-linux/Kira-x86_64.AppImage" style="color:inherit">Descárgala aquí</a> (Mint 20, Ubuntu 20.04, Debian 11, Fedora, Arch o más nuevos)</p>
     <div class="mini-stats fade-up d4">
       <div><b data-cuenta="3">0</b><span>voces</span></div>
       <div><b data-cuenta="25">0</b><span>logros</span></div>
@@ -479,11 +480,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 
 <!-- 🗣 voces -->
 <section id="voces"><div class="env">
-  <div class="cab rev"><span class="eti">Voces</span><h2>Tres voces, <span class="brilla">una sola Kira</span>.</h2><p>Elige cómo suena. Puedes cambiar de voz cuando quieras desde Ajustes.</p></div>
+  <div class="cab rev"><span class="eti">Voces</span><h2>Cinco voces, <span class="brilla">una sola Kira</span>.</h2><p>Elige cómo suena. Puedes cambiar de voz cuando quieras desde Ajustes.</p></div>
   <div class="voces">
     <div class="voz rev sel" style="--c:#ff6fb5" data-v="0"><span class="num">VOZ 1 · PREDETERMINADA</span><h3>⚡ Al instante</h3><p>Su voz propia: responde en el acto y funciona sin internet.</p><canvas></canvas><div class="chips"><span>Sin internet</span><span>Súper rápida</span><span>Ligera</span></div></div>
-    <div class="voz rev" style="--c:#a78bfa" data-v="1"><span class="num">VOZ 2 · EXPRESIVA</span><h3>💜 Con emoción</h3><p>Más natural y con sentimiento. Se procesa en tu PC (se descarga aparte).</p><canvas></canvas><div class="chips"><span>Expresiva</span><span>Usa tu PC</span><span>≈160 MB</span></div></div>
-    <div class="voz rev" style="--c:#7fe3ff" data-v="2"><span class="num">VOZ 3 · INTERNET</span><h3>🌐 Con internet</h3><p>Una voz clara en la nube, con 10 estilos para elegir.</p><canvas></canvas><div class="chips"><span>10 estilos</span><span>Nube</span><span>Clara</span></div></div>
+    <div class="voz rev" style="--c:#a78bfa" data-v="1"><span class="num">VOZ 2 · EXPRESIVA</span><h3>💜 Con emoción</h3><p>Más natural y con sentimiento. Se procesa en tu PC (se descarga aparte).</p><canvas></canvas><div class="chips"><span>Expresiva</span><span>Usa tu PC</span><span>≈2 GB</span></div></div>
+    <div class="voz rev" style="--c:#7fe3ff" data-v="2"><span class="num">VOZ 3 · INTERNET</span><h3>🌐 Con internet</h3><p>Una voz clara, dulce y natural desde la nube.</p><canvas></canvas><div class="chips"><span>Dulce</span><span>Nube</span><span>Clara</span></div></div>
+    <div class="voz rev" style="--c:#ff8f6b" data-v="3"><span class="num">VOZ 4 · NUEVA</span><h3>❄️ Con acento ruso</h3><p>De las más expresivas. Se crea en tu PC, sin internet (se descarga aparte).</p><canvas></canvas><div class="chips"><span>Expresiva</span><span>Sin internet</span><span>1,1 GB</span></div></div>
+    <div class="voz rev" style="--c:#ffd166" data-v="4"><span class="num">VOZ 5 · NUEVA</span><h3>🍬 Dulce y traviesa</h3><p>Tan expresiva como la 4, y viene en la misma descarga.</p><canvas></canvas><div class="chips"><span>Expresiva</span><span>Sin internet</span><span>Más RAM</span></div></div>
   </div>
 </div></section>
 
@@ -540,7 +543,7 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="cab rev"><span class="eti">Planes</span><h2>Gratis para siempre. <span class="brilla">Más con tu apoyo</span>.</h2><p>Tu plan se activa solo: en Kira entra a Ajustes › Tu plan › «Entrar con Patreon». Sin códigos.</p></div>
   <div class="planes">
     <div class="plan rev" style="--c:#7fe3ff"><div class="tit"><em>🌱</em><h3>Gratis</h3></div><div class="precio">US$0</div>
-      <ul><li>30 mensajes al día</li><li>Sus 3 voces</li><li>2 avatares</li><li>Minecraft: 30 min al día</li><li>Todas las funciones de escritorio</li></ul>
+      <ul><li>30 mensajes al día</li><li>Sus 5 voces</li><li>2 avatares</li><li>Minecraft: 30 min al día</li><li>Todas las funciones de escritorio</li></ul>
       <a class="btn sec" href="https://github.com/capicat03/Kira/releases/latest/download/KiraSetup.exe">Descargar</a></div>
     <div class="plan rev" style="--c:#ffb36b"><div class="tit"><em>🧡</em><h3>Supporter</h3></div><div class="precio"><span data-precio="3">US$3</span> <small>/ mes</small></div>
       <ul><li>80 mensajes al día</li><li>3 avatares + 3 tuyos (VRM)</li><li>Minecraft: 1 h 30 min al día</li><li>Rol 🧡 en Discord</li></ul>
@@ -571,13 +574,13 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
   <div class="cab rev"><span class="eti">Preguntas</span><h2>Lo que todos <span class="brilla">preguntan</span>.</h2></div>
   <div class="faq">
     <details class="rev"><summary>¿De verdad es gratis?</summary><div class="resp">Sí. Kira es gratis para siempre con 30 mensajes al día y todas las funciones de escritorio. Los planes de Patreon dan más mensajes, más avatares y extras.</div></details>
-    <details class="rev"><summary>¿Necesita una PC potente?</summary><div class="resp">No. Con Windows 10 u 11 y una tarjeta gráfica normal basta. La Voz 2 (expresiva) usa más tu PC; si va lenta, usa la Voz 1, que es instantánea.</div></details>
+    <details class="rev"><summary>¿Necesita una PC potente?</summary><div class="resp">No. Con Windows 10 u 11, o un Linux de 64 bits, y una tarjeta gráfica normal basta. Las voces 2, 4 y 5 usan más tu PC; si van lentas, usa la Voz 1, que es instantánea.</div></details>
     <details class="rev"><summary>¿Puede ver mis cosas o tocar mi PC sin permiso?</summary><div class="resp">No. Kira siempre te pide permiso antes de hacer algo importante en tu PC, y tú decides qué puede hacer en Ajustes. Lee los Términos y la Privacidad en GitHub.</div></details>
     <details class="rev"><summary>¿Cómo activo mi plan?</summary><div class="resp">Apoya en Patreon, abre Kira › Ajustes › Tu plan › «Entrar con Patreon» y dale «Permitir». Kira comprueba tu pago y activa tu plan sola.</div></details>
     <details class="rev"><summary>¿Qué es ser Fundador?</summary><div class="resp">Las primeras 50 personas que apoyen con cualquier plan reciben el rol 🏅 Fundador en Discord y la insignia en Kira para siempre, aunque después dejen de apoyar, y además 1 mes de Kira Plus de regalo.</div></details>
     <details class="rev"><summary>¿Tengo que actualizarla yo?</summary><div class="resp">No. Kira descarga la versión nueva sola y la pone al cerrarla, sin tocar tus recuerdos ni tus ajustes. Si la quieres ya, toca «Reiniciar y actualizar» en su aviso.</div></details>
     <details class="rev"><summary>Windows dice «Windows protegió su PC», ¿es peligroso?</summary><div class="resp">No. Ese aviso (SmartScreen) sale con casi todas las apps nuevas de creadores independientes hasta que mucha gente las descarga. Toca <b>Más información</b> › <b>Ejecutar de todas formas</b>. Si tu antivirus duda, puedes revisar el código de Kira completo en GitHub.</div></details>
-    <details class="rev"><summary>¿Funciona en Mac o en el celular?</summary><div class="resp">Por ahora solo en Windows 10 y 11.</div></details>
+    <details class="rev"><summary>¿Funciona en Mac o en el celular?</summary><div class="resp">Por ahora en Windows 10 y 11 y en Linux de 64 bits.</div></details>
   </div>
 </div></section>
 
@@ -797,7 +800,8 @@ if (!TACTIL) $$(".f").forEach((f) => {
     ["charla", "🛡", "Charla segura", "Cuida los temas sensibles y nunca dice en voz alta tus datos privados."],
     ["voz", "⚡", "Voz 1 al instante", "Su voz propia: responde en el acto y funciona sin internet."],
     ["voz", "💜", "Voz 2 expresiva", "Más natural y con sentimiento: risas, «mmm» y suspiros. Se procesa en tu PC."],
-    ["voz", "🌐", "Voz 3 con internet", "Clara y con 10 estilos para elegir."],
+    ["voz", "🌐", "Voz 3 con internet", "Clara, dulce y natural."],
+    ["voz", "✨", "Voz 4 y Voz 5", "Las más expresivas: una con acento ruso y otra dulce y traviesa. Se crean en tu PC, sin internet."],
     ["voz", "👄", "Boca sincronizada", "Su boca se mueve con cada sílaba que dice."],
     ["voz", "🎶", "Habla como persona", "Pone entonación y emoción, no suena como un GPS."],
     ["voz", "👂", "Te escucha", "Di «Oye Kira…» y te entiende clarito con su Oído preciso. Lo que hablas sin nombrarla se queda en tu PC."],
@@ -877,7 +881,7 @@ if (!TACTIL) $$(".f").forEach((f) => {
   let sel = 0;
   tarjetas.forEach((t, i) => t.addEventListener("click", () => {
     sel = i; tarjetas.forEach((x) => x.classList.toggle("sel", x === t));
-    window.Kira3D && Kira3D.decir(["¡Esta es mi voz de siempre! Rápida como un rayo ⚡", "Con esta voz puedo poner más sentimiento 💜", "Con internet tengo 10 estilos distintos 🌐"][i], "feliz");
+    window.Kira3D && Kira3D.decir(["¡Esta es mi Voz 1 nueva! Más natural y sin internet ⚡", "Con esta voz puedo poner más sentimiento 💜", "Con internet sueno clara y dulce 🌐", "Esta es mi Voz 4: con acento ruso ❄️", "Y mi Voz 5 es dulce y traviesa 🍬"][i], "feliz");
   }));
   const dibujar = (t) => {
     tarjetas.forEach((tar, i) => {
@@ -1072,7 +1076,7 @@ const RESPUESTAS = {
   precio: () => ({ t: "¡Soy gratis para siempre! Y si quieres más, hay planes desde US$3 al mes.", emo: "feliz", acc: "asentir" }),
   seguro: () => ({ t: "Sí. Siempre te pido permiso antes de hacer algo importante en tu PC, y tú decides 🛡️", emo: "tranquila", acc: "asentir" }),
   minecraft: () => ({ t: "¡Me encanta! Entro a tu mundo, te sigo, pico y construimos juntos ⛏💎", emo: "divertida", acc: "saltito", pop: ["⛏", "💎", "🧱"] }),
-  pc: () => ({ t: "Funciono en Windows 10 y 11 🪟", emo: "tranquila", acc: "asentir" }),
+  pc: () => ({ t: "Funciono en Windows 10 y 11 🪟 y también en Linux 🐧", emo: "tranquila", acc: "asentir" }),
   instalar: () => ({ t: "Pulsa «Descargar gratis», abre el instalador y listo: aparezco en tu escritorio ⬇✨", emo: "feliz", acc: "saltito" }),
   chiste: () => ({ t: CHISTES[chiste++ % CHISTES.length], emo: "divertida", acc: "saltito" }),
 };

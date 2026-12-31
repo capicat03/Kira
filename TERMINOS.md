@@ -1,11 +1,11 @@
 # Términos de uso de Kira
 
-*Última actualización: 23 de diciembre de 2026 · Kira 1.0.5*
+*Última actualización: 30 de diciembre de 2026 · Kira 1.0.6*
 
 ¡Hola! Estos términos explican las reglas para usar **Kira**, la asistente 3D de escritorio creada por **Capicat**. Al instalar o usar Kira, aceptas estos términos. Si no estás de acuerdo, no la uses.
 
 ## 1. Qué es Kira
-Kira es un programa para Windows que muestra un personaje 3D en tu escritorio. Charla contigo, te escucha si se lo permites, pone y comenta tu música, baila, te acompaña en tus juegos y puede manejar algunas cosas de tu PC **pidiéndote permiso**.
+Kira es un programa para Windows y Linux que muestra un personaje 3D en tu escritorio. Charla contigo, te escucha si se lo permites, pone y comenta tu música, baila, te acompaña en tus juegos y puede manejar algunas cosas de tu PC **pidiéndote permiso**.
 
 ## 2. Quién puede usarla
 - Tienes que tener **al menos 13 años**. Kira no está hecha para menores de 13 y no deben usarla.
@@ -36,10 +36,11 @@ Kira es un programa para Windows que muestra un personaje 3D en tu escritorio. C
 
 ### 4 ter. Las voces de Kira
 - La **Voz 1** (la que viene puesta) habla al instante en cualquier PC y sin internet. La **Voz 3** necesita internet.
-- La **Voz 2** se **procesa en tu propio PC** (procesador o tarjeta gráfica). La primera vez se descarga e instala (unos 160 MB más su conversor) y, según tu equipo, **puede tardar** en empezar a hablar o usar bastantes recursos. Kira te avisa antes de usarla.
+- La **Voz 2** se **procesa en tu propio PC** (procesador o tarjeta gráfica). La primera vez se descarga e instala (unos 2 GB, una sola vez; pide 5 GB libres) y, según tu equipo, **puede tardar** en empezar a hablar o usar bastantes recursos. Kira te avisa antes de usarla.
+- La **Voz 4** y la **Voz 5** se crean también en tu PC, solo con el procesador (necesita AVX2, que traen casi todos desde 2015). La primera vez se descargan (1,1 GB, una sola vez para las dos), usan unos 2 GB más de RAM y **tardan unos segundos** en empezar a hablar. Kira te avisa antes de usarlas.
 
 ## 5. El cerebro (IA) de Kira
-- Kira piensa con una inteligencia artificial en la nube: **Kira Nube** (la opción normal) o **Groq** / **Gemini** con **tu propia clave**, si la pones. Al usarlas aceptas también las condiciones de esos servicios. Si usas tu propia clave, cuídala y no la compartas. **Ojo:** Groq y Google piden normalmente **18 años o más** para crear y usar una clave propia. Si eres menor, usa Kira Nube o pide a un adulto que cree y administre la clave.
+- Kira piensa con una inteligencia artificial en la nube, **Kira Nube**. No tienes que crear cuentas ni poner claves. Qué se envía y quién lo procesa está en la [Política de privacidad](PRIVACIDAD.md).
 - **La IA se puede equivocar.** Lo que diga Kira no es consejo médico, legal, financiero ni profesional. No tomes decisiones importantes solo por lo que te diga, ni le pidas ayuda en emergencias: en una emergencia, llama a los servicios de tu país.
 
 ## 5 bis. La mente de Kira: lo que aprende y lo que «siente»
